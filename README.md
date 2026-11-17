@@ -15,6 +15,7 @@ Gatling JavaScript and Typescript DSL.
 - `js-simulation`: sample JavaScript simulation
 - `ts-simulation`: sample TypeScript simulation
 - `scripts`: build and install scripts, run from the repository root (e.g. `./scripts/build-all.sh`)
+  - `scripts/ci`: the scripts the GitHub Actions workflows run, not meant to be run by hand
 
 Also:
 - `tmp`: where we copy npm packages to link to them from the sample simulation (see "Run the sample simulation locally" below).
