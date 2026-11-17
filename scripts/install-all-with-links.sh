@@ -2,18 +2,19 @@
 
 set -e
 
-root_dir="$(dirname "$(realpath -- "$0")")"
+script_dir="$(dirname "$(realpath -- "$0")")"
+root_dir="$(dirname "$script_dir")"
 
 # Install and build polyfills
-"$root_dir/build-polyfills.sh"
+"$script_dir/build-polyfills.sh"
 
 # Publish JVM adapter
-"$root_dir/build-jvm.sh"
+"$script_dir/build-jvm.sh"
 
 # Install and link js
 cd "$root_dir/js"
 npm install
-"$root_dir/build-js.sh"
+"$script_dir/build-js.sh"
 
 # Install js-simulation
 cd "$root_dir/js-simulation"

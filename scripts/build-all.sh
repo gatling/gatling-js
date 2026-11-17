@@ -2,13 +2,14 @@
 
 set -e
 
-root_dir="$(dirname "$(realpath -- "$0")")"
+script_dir="$(dirname "$(realpath -- "$0")")"
+root_dir="$(dirname "$script_dir")"
 
-"$root_dir/build-polyfills.sh"
+"$script_dir/build-polyfills.sh"
 
-"$root_dir/build-jvm.sh"
+"$script_dir/build-jvm.sh"
 
-"$root_dir/build-js.sh"
+"$script_dir/build-js.sh"
 
 # Rebuild js-simulation
 cd "$root_dir/js-simulation"
