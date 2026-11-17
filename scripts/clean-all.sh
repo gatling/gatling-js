@@ -2,7 +2,8 @@
 
 set -e
 
-root_dir="$(dirname "$(realpath -- "$0")")"
+script_dir="$(dirname "$(realpath -- "$0")")"
+root_dir="$(dirname "$script_dir")"
 
 cd "$root_dir/jvm"
 sbt clean

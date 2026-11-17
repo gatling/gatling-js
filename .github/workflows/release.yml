@@ -37,7 +37,7 @@ jobs:
             if [[ "$status" = "200" ]]; then
               echo "@gatling.io/$pkg exists on npm"
             elif [[ "$status" = "404" ]]; then
-              echo "::error::@gatling.io/$pkg does not exist on npm, publish a placeholder version and configure trusted publishing first (see `prepare-publish-new-npm-pkg.sh --help`)"
+              echo "::error::@gatling.io/$pkg does not exist on npm, publish a placeholder version and configure trusted publishing first (see \`scripts/prepare-publish-new-npm-pkg.sh --help\`)"
               failed=true
             else
               echo "::error::Failed to check @gatling.io/$pkg on npm (HTTP status $status)"

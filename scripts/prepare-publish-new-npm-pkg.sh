@@ -2,11 +2,15 @@
 
 set -e
 
-root_dir="$(dirname "$(realpath -- "$0")")"
+script_dir="$(dirname "$(realpath -- "$0")")"
+root_dir="$(dirname "$script_dir")"
+
+# The usage shows the path from the repository root, which is where the scripts are run from
+usage_path="$(basename -- "$script_dir")/$(basename -- "$0")"
 
 usage() {
   cat <<EOF
-Usage: $(basename "$0") <pkg>... [--otp=<code>] [--dry-run]
+Usage: $usage_path <pkg>... [--otp=<code>] [--dry-run]
 
 Prepares new @gatling.io npm packages so that the release workflow can publish them. For each package:
   - publishes a 0.0.0-placeholder version, as trusted publishing can only be configured for existing
@@ -22,7 +26,7 @@ Arguments:
   --help         Show this help
 
 Example:
-  $(basename "$0") jdbc kafka --otp=123456
+  $usage_path jdbc kafka --otp=123456
     prepares @gatling.io/jdbc and @gatling.io/kafka
 EOF
 }

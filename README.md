@@ -14,12 +14,13 @@ Gatling JavaScript and Typescript DSL.
   - `js/http`: Gatling HTTP module
 - `js-simulation`: sample JavaScript simulation
 - `ts-simulation`: sample TypeScript simulation
+- `scripts`: build and install scripts, run from the repository root (e.g. `./scripts/build-all.sh`)
 
 Also:
 - `tmp`: where we copy npm packages to link to them from the sample simulation (see "Run the sample simulation locally" below).
 - `~/.gatling`: home directory for the CLI tool, where it downloads GraalVM and Coursier.
 
-Code generated in `jvm/java2ts` needs to be copied to `js/jvm-types` (just use the script `./regen-java2ts.sh` to generate, copy, format, and compile the code).
+Code generated in `jvm/java2ts` needs to be copied to `js/jvm-types` (just use the script `./scripts/regen-java2ts.sh` to generate, copy, format, and compile the code).
 
 ## Requirements
 
@@ -32,11 +33,11 @@ This setup uses [`npm link`](https://docs.npmjs.com/cli/v10/commands/npm-link) t
 
 TL;DR:
 
-1. Install everything with `./install-all-with-links.sh`, which:
+1. Install everything with `./scripts/install-all-with-links.sh`, which:
    - publishes `/jvm/adapter` to your local repo
    - installs and builds the npm workspaces in `js` (note: the npm packages get copied to `tmp`)
    - installs and builds `js-simulation`
-2. (When you change code in `jvm/adapter` or `js`, you can just rebuild everything with `./build-all.sh`)
+2. (When you change code in `jvm/adapter` or `js`, you can just rebuild everything with `./scripts/build-all.sh`)
 3. Run the sample simulation:
    ```shell
    cd js-simulation
