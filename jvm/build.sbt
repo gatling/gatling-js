@@ -15,7 +15,7 @@ val gatlingVersion = "3.16.1"
 val gatlingGraphqlVersion = "3.16.1.1"
 val gatlingJdbcVersion = "3.16.1.1"
 val gatlingGrpcVersion = "3.16.1"
-val gatlingKafkaVersion = "3.16.1.1"
+val gatlingKafkaVersion = "3.16.1.2"
 val gatlingMqttVersion = "3.16.1"
 val protocVersion = "4.35.1"
 
