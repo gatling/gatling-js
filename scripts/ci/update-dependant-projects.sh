@@ -501,8 +501,6 @@ update_package_json() {
 }
 
 # Update every npm project of the current project, then reinstall its dependencies.
-# TODO gatling-js-demo also has a top-level '"version"' field in its package.json files, tracking the
-# gatling-js version (the other projects use '1.0.0-SNAPSHOT'): need to decide how to handle it.
 update_npm_projects() {
   local package_file
 
