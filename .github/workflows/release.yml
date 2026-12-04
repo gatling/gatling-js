@@ -37,7 +37,7 @@ jobs:
             if [[ "$status" = "200" ]]; then
               echo "@gatling.io/$pkg exists on npm"
             elif [[ "$status" = "404" ]]; then
-              echo "::error::@gatling.io/$pkg does not exist on npm, publish a placeholder version and configure trusted publishing first (see `prepare-publish-new-npm-pkg.sh --help`)"
+              echo "::error::@gatling.io/$pkg does not exist on npm, publish a placeholder version and configure trusted publishing first (see \`scripts/prepare-publish-new-npm-pkg.sh --help\`)"
               failed=true
             else
               echo "::error::Failed to check @gatling.io/$pkg on npm (HTTP status $status)"
@@ -497,3 +497,58 @@ jobs:
           html_url=$(echo "$response" | jq --raw-output ".html_url")
           echo "html_url=$html_url"
           echo "html_url=$html_url" >> $GITHUB_OUTPUT
+
+  update-dependant-projects:
+    name: Update the projects depending on gatling-js
+    # Last of all, as the dependant projects are installed against the packages just published, the
+    # '@gatling.io/postman' one included: gatling-postman is released before the draft release above
+    # is validated, which is what the bundles are built from.
+    needs:
+      - release-jvm
+      - create-github-release
+      - publish-github-release
+    # A milestone is not a release the other projects follow, as the Gatling Postman job also decides
+    if: ${{ needs.create-github-release.outputs.prerelease == 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.release-jvm.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            jvm/build.sbt
+            scripts/ci
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Ensure npm 11.5.1 or later is installed
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # The token is only exposed to this step, which clones the projects, pushes the branches and
+      # opens the pull requests
+      - name: Open the pull requests
+        env:
+          GH_TOKEN: ${{ secrets.GATLING_CI_TOKEN }}
+          COMMIT_AUTHOR_EMAIL: ${{ vars.GATLING_CI_EMAIL }}
+          COMMIT_AUTHOR_NAME: ${{ vars.GATLING_CI_NAME }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          graal_js_version=$(sed --quiet --regexp-extended 's/^val graalvmJsVersion = "([^"]+)"$/\1/p' jvm/build.sbt)
+          echo "graal_js_version=$graal_js_version"
+          if [[ -z "$graal_js_version" ]]; then
+            echo "::error::Failed to read graalvmJsVersion from jvm/build.sbt"
+            exit 1
+          fi
+          ./scripts/ci/update-dependant-projects.sh \
+            --gatling-js-version "$VERSION" \
+            --graal-js-version "$graal_js_version"
