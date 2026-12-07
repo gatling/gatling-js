@@ -8,7 +8,7 @@
     "archiver": "8.0.0",
     "commander": "15.1.0",
     "@xhmikosr/decompress": "11.1.4",
-    "make-fetch-happen": "16.0.1"
+    "make-fetch-happen": "16.0.2"
   },
   "devDependencies": {
     "@types/archiver": "8.0.0",
