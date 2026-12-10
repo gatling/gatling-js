@@ -116,6 +116,13 @@ const scn = scenario("scenario")
   .feed(separatedValues("foo", "|").headers("foo", "bar"))
   .feed(csv("foo").random().unzip().shard().headers("foo", "bar"))
   .feed(csv("foo").headers("foo", "bar").random().unzip().shard())
+  .feed(csv("foo").perUser())
+  .feed(csv("foo").headers("foo", "bar").circular().perUser().unzip())
+  .feed(
+    arrayFeeder([{ foo: "foo1" }, { foo: "foo2" }])
+      .queue()
+      .perUser()
+  )
   .feed(jsonFile("foo"))
   .feed(jsonUrl("foo"))
   //.feed(
