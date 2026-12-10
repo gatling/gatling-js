@@ -8,6 +8,7 @@ import { SessionTo, underlyingSessionTo } from "./session";
 import { Assertion } from "./assertions";
 import { PopulationBuilder } from "./population";
 import { ProtocolBuilder } from "./protocol";
+import { Slo } from "./slo";
 import { ThrottleStep } from "./throttling";
 
 // FIXME no export *
@@ -32,12 +33,13 @@ export * from "./protocol";
 export * from "./scenario";
 export * from "./session";
 export * from "./sharedQueue";
+export * from "./slo";
 export * from "./structure";
 export * from "./throttling";
 
 export interface SetUp {
   /**
-   * Define the desired protocol configurations
+   * Add protocol configurations to the run. Each call adds to the protocols of the previous calls.
    *
    * @param protocols - the protocols
    * @returns the same mutated setup instance
@@ -45,12 +47,21 @@ export interface SetUp {
   protocols(...protocols: ProtocolBuilder[]): SetUp;
 
   /**
-   * Define the desired assertions
+   * Add assertions to the run. Each call adds to the assertions of the previous calls.
    *
    * @param assertions - the assertions
    * @returns the same mutated setup instance
+   * @deprecated since Gatling 3.17.0, use {@link SetUp.slos} instead
    */
   assertions(...assertions: Assertion[]): SetUp;
+
+  /**
+   * Add service level objectives to the run. Each call adds to the SLOs of the previous calls.
+   *
+   * @param slos - the SLOs, built from {@link slo}
+   * @returns the same mutated setup instance
+   */
+  slos(...slos: Slo[]): SetUp;
 
   /**
    * Define the run max duration
@@ -139,6 +150,7 @@ export interface SetUp {
 const wrapSetUp = (jvmSetUp: JvmSetUp): SetUp => ({
   protocols: (...protocols) => wrapSetUp(jvmSetUp.protocols(protocols.map((p) => p._underlying))),
   assertions: (...assertions) => wrapSetUp(jvmSetUp.assertions(assertions.map((p) => p._underlying))),
+  slos: (...slos) => wrapSetUp(jvmSetUp.slos(slos.map((s) => s._underlying))),
   maxDuration: (duration) => wrapSetUp(jvmSetUp.maxDuration(toJvmDuration(duration))),
   throttle: (...throttleSteps) => wrapSetUp(jvmSetUp.throttle(throttleSteps.map((t) => t._underlying))),
   disablePauses: () => wrapSetUp(jvmSetUp.disablePauses()),
