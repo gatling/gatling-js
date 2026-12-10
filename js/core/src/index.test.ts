@@ -6,6 +6,7 @@ import {
   RawFileBody,
   Session,
   Simulation,
+  slo,
   StringBody,
   arrayFeeder,
   atOnceUsers,
@@ -602,6 +603,31 @@ runSimulationMock((setUp) => {
       global().allRequests().percent().is(5.5),
       forAll().allRequests().count().is(5),
       details("group", "request").allRequests().count().is(5)
+    )
+    .slos(
+      slo.requests().responseTime().percentile(95).lt(500),
+      slo.requests().responseTime().min().lte(100),
+      slo.requests().responseTime().max().gt(0),
+      slo.requests().responseTime().mean().gte(0),
+      slo.requests().responseTime().stdDev().between(0, 100),
+      slo.requests().count().between(0, 100, false),
+      slo.requests().successCount().is(5),
+      slo.requests().errorCount().in(0, 1, 2),
+      slo.requests().successRatio().gte(99.9),
+      slo.requests().errorRatio().lt(1).inEveryMinute(),
+      slo.requests().throughput().gte(10).inPercentOfMinutes(95),
+      slo.forEachRequest().errorRatio().lt(1),
+      slo.request("request").responseTime().max().lt(1000),
+      slo.request("group", "request").responseTime().max().lt(1000),
+      slo.group("group").duration().percentile(99).lt(5000),
+      slo.group("group", "nested").activeTime().mean().lt(2000),
+      slo.group("group").count().gte(1),
+      slo.group("group").successCount().gte(1),
+      slo.group("group").errorCount().is(0),
+      slo.group("group").successRatio().gte(99),
+      slo.group("group").errorRatio().lt(1),
+      slo.group("group").throughput().gte(1),
+      slo.forEachGroup().errorRatio().lt(1)
     )
     .maxDuration(1)
     .maxDuration({ amount: 1, unit: "seconds" })

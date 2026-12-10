@@ -12,6 +12,7 @@ import JvmAssertionWithPathAndTimeMetric = io.gatling.javaapi.core.Assertion$Wit
  * Bootstrap a new global assertion that targets stats aggregated on all requests
  *
  * @returns the next DSL step
+ * @deprecated since Gatling 3.17.0, use `setUp(...).slos(...)` with `slo.requests()` instead
  */
 export const global = (): AssertionWithPath => wrapAssertionWithPath(JvmCoreDsl.global());
 
@@ -19,6 +20,7 @@ export const global = (): AssertionWithPath => wrapAssertionWithPath(JvmCoreDsl.
  * Bootstrap a new forAll assertion that targets stats on each individual request type
  *
  * @returns the next DSL step
+ * @deprecated since Gatling 3.17.0, use `setUp(...).slos(...)` with `slo.forEachRequest()` instead
  */
 export const forAll = (): AssertionWithPath => wrapAssertionWithPath(JvmCoreDsl.forAll());
 
@@ -26,6 +28,7 @@ export const forAll = (): AssertionWithPath => wrapAssertionWithPath(JvmCoreDsl.
  * Bootstrap a new details assertion that targets stats on a specific request type
  *
  * @returns the next DSL step
+ * @deprecated since Gatling 3.17.0, use `setUp(...).slos(...)` with `slo.request(...)` or `slo.group(...)` instead
  */
 export const details = (...parts: string[]): AssertionWithPath => wrapAssertionWithPath(JvmCoreDsl.details(...parts));
 
