@@ -22,10 +22,10 @@
   "types": "target/index.d.ts",
   "dependencies": {
     "@gatling.io/core": "0.0.0",
+    "@gatling.io/http": "0.0.0",
     "@gatling.io/jvm-types": "0.0.0"
   },
   "devDependencies": {
-    "@gatling.io/http": "0.0.0",
     "@types/jest": "30.0.0",
     "jest": "30.5.2",
     "prettier": "3.10.1",
