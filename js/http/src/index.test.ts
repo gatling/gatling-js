@@ -45,6 +45,7 @@ import {
   http,
   httpConcurrentRequests,
   poll,
+  rawHeadersRegex,
   status,
   sitemap
 } from "./index";
@@ -245,6 +246,9 @@ const httpProtocol = http
     currentLocationRegex((_: Session) => "pattern"),
     header("name"),
     header((_: Session) => "name"),
+    rawHeadersRegex("HTTP/1.1 (\\d+)"),
+    rawHeadersRegex((_: Session) => "pattern"),
+    rawHeadersRegex("Set-Cookie: (.*)=(.*)").captureGroups(2),
     headerRegex("name", "pattern"),
     headerRegex((_: Session) => "name", "pattern"),
     headerRegex("name", (_: Session) => "pattern"),
