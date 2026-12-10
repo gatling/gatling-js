@@ -17,6 +17,7 @@ import {
 } from "@gatling.io/core";
 
 import { BodyPart } from "../bodyPart";
+import { Credentials, toJvmCredentials } from "../credentials";
 import { Proxy } from "../proxy";
 
 import JvmBody = io.gatling.javaapi.core.Body;
@@ -846,6 +847,24 @@ export interface HttpRequestActionBuilder
    */
   enableFollowRedirect(): HttpRequestActionBuilder;
 
+  /**
+   * Override the protocol's credentials mode for this request, like `fetch(url, {credentials:
+   * ...})`. Only applies when CORS is enabled on the protocol.
+   *
+   * @param credentials - the credentials mode
+   * @returns a new HttpRequestActionBuilder instance
+   */
+  credentials(credentials: Credentials): HttpRequestActionBuilder;
+
+  /**
+   * Don't apply CORS to this request even though it's enabled on the protocol, typically for
+   * navigations such as cross-origin form submissions, that carry an Origin header but aren't CORS
+   * requests
+   *
+   * @returns a new HttpRequestActionBuilder instance
+   */
+  disableCors(): HttpRequestActionBuilder;
+
   // TODO transformResponse(f: (response: Response, session: Session) => Response): T;
 
   /**
@@ -884,6 +903,8 @@ export const wrapHttpRequestActionBuilder = (_underlying: JvmHttpRequestActionBu
   notSilent: () => wrapHttpRequestActionBuilder(_underlying.notSilent()),
   disableFollowRedirect: () => wrapHttpRequestActionBuilder(_underlying.disableFollowRedirect()),
   enableFollowRedirect: () => wrapHttpRequestActionBuilder(_underlying.enableFollowRedirect()),
+  credentials: (credentials) => wrapHttpRequestActionBuilder(_underlying.credentials(toJvmCredentials(credentials))),
+  disableCors: () => wrapHttpRequestActionBuilder(_underlying.disableCors()),
   // TODO transformResponse: (f: (response: Response, session: Session) => Response): T =>
   //  wrap(jvmBuilder.transformResponse(wrapBiCallback(underlyingResponseTransform(f))))
   resources: (...res) =>

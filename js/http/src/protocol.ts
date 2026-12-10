@@ -16,6 +16,7 @@ import {
   wrapCondition
 } from "@gatling.io/core";
 
+import { Credentials, toJvmCredentials } from "./credentials";
 import { Proxy } from "./proxy";
 import { Response } from "./response";
 
@@ -575,6 +576,24 @@ export interface HttpProtocolBuilder extends ProtocolBuilder {
    */
   http2ConnectionWindowSize(bytes: number): HttpProtocolBuilder;
 
+  /**
+   * Enable CORS, like a browser running fetch or XMLHttpRequest calls: requests carrying a
+   * cross-origin Origin header (see {@link HttpProtocolBuilder.originHeader}) get a CORS preflight
+   * when needed, their responses are checked and their credentials follow the credentials mode.
+   *
+   * @returns a new HttpProtocolBuilder instance
+   */
+  enableCors(): HttpProtocolBuilder;
+
+  /**
+   * Define the credentials mode of the requests, `"same-origin"` by default. Only applies when
+   * CORS is enabled.
+   *
+   * @param credentials - the credentials mode
+   * @returns a new HttpProtocolBuilder instance
+   */
+  credentials(credentials: Credentials): HttpProtocolBuilder;
+
   // Response part
 
   /**
@@ -1077,6 +1096,10 @@ export const wrapHttpProtocolBuilder = (_underlying: JvmHttpProtocolBuilder): Ht
     wrapHttpProtocolBuilder(_underlying.http2ConnectionWindowSize(bytes)),
 
   // Response part
+
+  enableCors: (): HttpProtocolBuilder => wrapHttpProtocolBuilder(_underlying.enableCors()),
+  credentials: (credentials: Credentials): HttpProtocolBuilder =>
+    wrapHttpProtocolBuilder(_underlying.credentials(toJvmCredentials(credentials))),
 
   disableFollowRedirect: (): HttpProtocolBuilder => wrapHttpProtocolBuilder(_underlying.disableFollowRedirect()),
   maxRedirects: (max: number): HttpProtocolBuilder => wrapHttpProtocolBuilder(_underlying.maxRedirects(max)),
