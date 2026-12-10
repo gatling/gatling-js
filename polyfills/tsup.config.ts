@@ -36,7 +36,7 @@ export default defineConfig({
   outExtension: () => ({
     js: ".js"
   }),
-  target: "es2024",
+  target: "es2025",
   sourcemap: false,
   splitting: true
 });
