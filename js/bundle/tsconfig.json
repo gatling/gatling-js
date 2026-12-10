@@ -2,14 +2,13 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./target",
-    "lib": ["es2024", "ESNext.Array", "ESNext.Collection", "ESNext.Error", "ESNext.Iterator", "ESNext.Promise"],
+    "lib": ["es2025", "ESNext.Array", "ESNext.Collection", "ESNext.Error", "ESNext.Temporal"],
     "paths": {
       "@xhmikosr/decompress": ["../node_modules/@types/decompress"]
     },
     "types": ["node"],
-    "target": "es2024",
+    "target": "es2025",
     "module": "nodenext",
-    "moduleResolution": "node16",
     "esModuleInterop": true,
     "declaration": true,
     "strict": true,
