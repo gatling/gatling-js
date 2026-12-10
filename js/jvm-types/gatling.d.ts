@@ -204,9 +204,11 @@ declare namespace io.gatling.http.client {
     getProxyProtocolSourceIpV6Address(): string;
     getProxyServer(): any; /*io.gatling.http.client.proxy.ProxyServer*/
     getRealm(): any; /*io.gatling.http.client.realm.Realm*/
+    getReferrer(): any; /*io.gatling.http.client.referrer.Referrer*/
     getRequestTimeout(): long;
     getSignatureCalculator(): Func<Request, Request>;
     getUri(): any; /*io.gatling.http.client.uri.Uri*/
+    getUserCookieHeader(): string;
     getWsSubprotocol(): string;
     isAutoOrigin(): boolean;
     isHttp2Enabled(): boolean;
@@ -1648,8 +1650,15 @@ declare namespace io.gatling.javaapi.core {
     getString(arg0: string): string;
     groups(): java.util.List<string>;
     isFailed(): boolean;
+    isGroupFailed(): boolean;
+    markAllGroupsAsFailed(): Session;
+    markAllGroupsAsSucceeded(): Session;
     markAsFailed(): Session;
     markAsSucceeded(): Session;
+    markGroupAsFailed(): Session;
+    markGroupAsFailedByName(arg0: string): Session;
+    markGroupAsSucceeded(): Session;
+    markGroupAsSucceededByName(arg0: string): Session;
     remove(arg0: string): Session;
     removeAll(...arg0: string[]): Session;
     reset(): Session;
@@ -1699,6 +1708,8 @@ declare namespace io.gatling.javaapi.core {
     pauses(arg0: PauseType): Simulation$SetUp;
     protocols(...arg0: ProtocolBuilder[]): Simulation$SetUp;
     protocols(arg0: java.util.List<ProtocolBuilder>): Simulation$SetUp;
+    slos(...arg0: Slo[]): Simulation$SetUp;
+    slos(arg0: java.util.List<Slo>): Simulation$SetUp;
     throttle(...arg0: ThrottleStep[]): Simulation$SetUp;
     throttle(arg0: java.util.List<ThrottleStep>): Simulation$SetUp;
     toString(): string;
@@ -1716,6 +1727,83 @@ declare namespace io.gatling.javaapi.core {
     setUp(arg0: java.util.List<PopulationBuilder>): Simulation$SetUp;
     toString(): string;
   } // end Simulation
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo$ConditionStep /* extends java.lang.Object*/ {
+    between(arg0: double, arg1: double): Slo;
+    between(arg0: double, arg1: double, arg2: boolean): Slo;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    gt(arg0: double): Slo;
+    gte(arg0: double): Slo;
+    in(...arg0: double[]): Slo;
+    is(arg0: double): Slo;
+    lt(arg0: double): Slo;
+    lte(arg0: double): Slo;
+    shouldBe(arg0: double): Slo;
+    toString(): string;
+    within(...arg0: double[]): Slo;
+  } // end Slo$ConditionStep
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo$GroupScope /* extends java.lang.Object*/ {
+    activeTime(): Slo$StatStep;
+    count(): Slo$ConditionStep;
+    duration(): Slo$StatStep;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    errorCount(): Slo$ConditionStep;
+    errorRatio(): Slo$ConditionStep;
+    successCount(): Slo$ConditionStep;
+    successRatio(): Slo$ConditionStep;
+    throughput(): Slo$ConditionStep;
+    toString(): string;
+  } // end Slo$GroupScope
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo$RequestScope /* extends java.lang.Object*/ {
+    count(): Slo$ConditionStep;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    errorCount(): Slo$ConditionStep;
+    errorRatio(): Slo$ConditionStep;
+    responseTime(): Slo$StatStep;
+    successCount(): Slo$ConditionStep;
+    successRatio(): Slo$ConditionStep;
+    throughput(): Slo$ConditionStep;
+    toString(): string;
+  } // end Slo$RequestScope
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo$Scopes /* extends java.lang.Object*/ {
+    browserApiCalls(): any; /*io.gatling.javaapi.core.Slo$BrowserApiCallScope*/
+    browserSteps(): any; /*io.gatling.javaapi.core.Slo$BrowserStepScope*/
+    browserWebVitals(): any; /*io.gatling.javaapi.core.Slo$BrowserWebVitalScope*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    forEachGroup(): Slo$GroupScope;
+    forEachRequest(): Slo$RequestScope;
+    group(arg0: string, ...arg1: string[]): Slo$GroupScope;
+    request(arg0: string, ...arg1: string[]): Slo$RequestScope;
+    requests(): Slo$RequestScope;
+    toString(): string;
+  } // end Slo$Scopes
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo$StatStep /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    max(): Slo$ConditionStep;
+    mean(): Slo$ConditionStep;
+    min(): Slo$ConditionStep;
+    percentile(arg0: double): Slo$ConditionStep;
+    stdDev(): Slo$ConditionStep;
+    toString(): string;
+  } // end Slo$StatStep
+} // end namespace io.gatling.javaapi.core
+declare namespace io.gatling.javaapi.core {
+  class Slo /* extends java.lang.Object*/ {
+    asScala(): any; /*io.gatling.core.slo.Slo*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    inEveryMinute(): Slo;
+    inPercentOfMinutes(arg0: double): Slo;
+    toString(): string;
+  } // end Slo
 } // end namespace io.gatling.javaapi.core
 declare namespace io.gatling.javaapi.core {
   class StructureBuilder<
@@ -2558,6 +2646,7 @@ declare namespace io.gatling.javaapi.core {
   interface FeederBuilder$FileBased<T> /* extends FeederBuilder<T>*/ {
     asScala(): any /*scala.Function0*/;
     circular(): FeederBuilder$FileBased<T>;
+    perUser(): FeederBuilder$FileBased<T>;
     queue(): FeederBuilder$FileBased<T>;
     random(): FeederBuilder$FileBased<T>;
     readRecords(): java.util.List<java.util.Map<string, any /*java.lang.Object*/>>;
@@ -2573,6 +2662,7 @@ declare namespace io.gatling.javaapi.core {
     asScala(): any /*scala.Function0*/;
     circular(): FeederBuilder$SeparatedValues<T>;
     headers(arg0: string, ...arg1: string[]): FeederBuilder$SeparatedValues<T>;
+    perUser(): FeederBuilder$SeparatedValues<T>;
     queue(): FeederBuilder$SeparatedValues<T>;
     random(): FeederBuilder$SeparatedValues<T>;
     readRecords(): java.util.List<java.util.Map<string, any /*java.lang.Object*/>>;
@@ -2587,6 +2677,7 @@ declare namespace io.gatling.javaapi.core {
   interface FeederBuilder<T> {
     asScala(): any /*scala.Function0*/;
     circular(): FeederBuilder<T>;
+    perUser(): FeederBuilder<T>;
     queue(): FeederBuilder<T>;
     random(): FeederBuilder<T>;
     readRecords(): java.util.List<java.util.Map<string, any /*java.lang.Object*/>>;
@@ -3372,6 +3463,8 @@ declare namespace io.gatling.javaapi.graphql {
       arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
     ): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
     checkIf(arg0: string): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
+    credentials<T>(arg0: io.gatling.javaapi.http.Credentials): T;
+    disableCors<T>(): T;
     endpoint<T>(arg0: Func<io.gatling.javaapi.core.Session, string>): T;
     endpoint<T>(arg0: string): T;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3440,6 +3533,8 @@ declare namespace io.gatling.javaapi.graphql {
       arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
     ): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
     checkIf(arg0: string): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
+    credentials<T>(arg0: io.gatling.javaapi.http.Credentials): T;
+    disableCors<T>(): T;
     endpoint<T>(arg0: Func<io.gatling.javaapi.core.Session, string>): T;
     endpoint<T>(arg0: string): T;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3480,6 +3575,8 @@ declare namespace io.gatling.javaapi.graphql {
       arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
     ): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
     checkIf(arg0: string): any; /*io.gatling.javaapi.graphql.GraphQlRequestActionBuilderBase$Condition*/
+    credentials(arg0: io.gatling.javaapi.http.Credentials): T;
+    disableCors(): T;
     endpoint(arg0: Func<io.gatling.javaapi.core.Session, string>): T;
     endpoint(arg0: string): T;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3688,6 +3785,10 @@ declare namespace io.gatling.javaapi.grpc {
     check(
       arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>
     ): GrpcBidirectionalStreamingServiceBuilder<ReqT, RespT>;
+    checkIf(
+      arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
+    ): GrpcUntypedCondition<GrpcBidirectionalStreamingServiceBuilder<ReqT, RespT>>;
+    checkIf(arg0: string): GrpcUntypedCondition<GrpcBidirectionalStreamingServiceBuilder<ReqT, RespT>>;
     deadlineAfter(arg0: java.time.Duration): GrpcBidirectionalStreamingServiceBuilder<ReqT, RespT>;
     deadlineAfter(arg0: long): GrpcBidirectionalStreamingServiceBuilder<ReqT, RespT>;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3754,6 +3855,10 @@ declare namespace io.gatling.javaapi.grpc {
     cancel(): io.gatling.javaapi.core.ActionBuilder;
     check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): GrpcClientStreamingServiceBuilder<ReqT, RespT>;
     check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): GrpcClientStreamingServiceBuilder<ReqT, RespT>;
+    checkIf(
+      arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
+    ): GrpcUntypedCondition<GrpcClientStreamingServiceBuilder<ReqT, RespT>>;
+    checkIf(arg0: string): GrpcUntypedCondition<GrpcClientStreamingServiceBuilder<ReqT, RespT>>;
     deadlineAfter(arg0: java.time.Duration): GrpcClientStreamingServiceBuilder<ReqT, RespT>;
     deadlineAfter(arg0: long): GrpcClientStreamingServiceBuilder<ReqT, RespT>;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3896,6 +4001,10 @@ declare namespace io.gatling.javaapi.grpc {
     cancel(): io.gatling.javaapi.core.ActionBuilder;
     check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): GrpcServerStreamingServiceBuilder<ReqT, RespT>;
     check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): GrpcServerStreamingServiceBuilder<ReqT, RespT>;
+    checkIf(
+      arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
+    ): GrpcUntypedCondition<GrpcServerStreamingServiceBuilder<ReqT, RespT>>;
+    checkIf(arg0: string): GrpcUntypedCondition<GrpcServerStreamingServiceBuilder<ReqT, RespT>>;
     deadlineAfter(arg0: java.time.Duration): GrpcServerStreamingServiceBuilder<ReqT, RespT>;
     deadlineAfter(arg0: long): GrpcServerStreamingServiceBuilder<ReqT, RespT>;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3939,6 +4048,10 @@ declare namespace io.gatling.javaapi.grpc {
     callCredentials(arg0: string): GrpcUnaryActionBuilder<ReqT, RespT>;
     check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): GrpcUnaryActionBuilder<ReqT, RespT>;
     check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): GrpcUnaryActionBuilder<ReqT, RespT>;
+    checkIf(
+      arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
+    ): GrpcUntypedCondition<GrpcUnaryActionBuilder<ReqT, RespT>>;
+    checkIf(arg0: string): GrpcUntypedCondition<GrpcUnaryActionBuilder<ReqT, RespT>>;
     deadlineAfter(arg0: java.time.Duration): GrpcUnaryActionBuilder<ReqT, RespT>;
     deadlineAfter(arg0: long): GrpcUnaryActionBuilder<ReqT, RespT>;
     equals(arg0: any /*java.lang.Object*/): boolean;
@@ -3955,6 +4068,14 @@ declare namespace io.gatling.javaapi.grpc {
     serverConfiguration(arg0: string): GrpcUnaryServiceBuilder<ReqT, RespT>;
     toString(): string;
   } // end GrpcUnaryServiceBuilder
+} // end namespace io.gatling.javaapi.grpc
+declare namespace io.gatling.javaapi.grpc {
+  class GrpcUntypedCondition<B> /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    then(...arg0: io.gatling.javaapi.core.CheckBuilder[]): B;
+    then(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): B;
+    toString(): string;
+  } // end GrpcUntypedCondition
 } // end namespace io.gatling.javaapi.grpc
 declare namespace io.gatling.javaapi.grpc {
   interface GrpcHeaders<B, W> {
@@ -3974,6 +4095,21 @@ declare namespace io.gatling.javaapi.grpc {
     ): io.gatling.javaapi.core.Session;
   } // end GrpcProcessMessagesAndReconcile
 } // end namespace io.gatling.javaapi.grpc
+declare namespace io.gatling.javaapi.http {
+  /* enum */ class Credentials /* extends java.lang.Enum<any>*/ {
+    // OMIT:Credentials;
+    // SAME_ORIGIN:Credentials;
+    // INCLUDE:Credentials;
+
+    compareTo<E>(arg0: E): int;
+    describeConstable(): java.util.Optional<any /*java.lang.Enum$EnumDesc*/>;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    getDeclaringClass<E>(): java.lang.Class<E>;
+    name(): string;
+    ordinal(): int;
+    toString(): string;
+  } // end Credentials
+} // end namespace io.gatling.javaapi.http
 declare namespace io.gatling.javaapi.http {
   class AddCookie /* extends java.lang.Object*/ {
     asScala(): any; /*io.gatling.http.action.cookie.AddCookieDsl*/
@@ -4107,6 +4243,7 @@ declare namespace io.gatling.javaapi.http {
     connectionHeader(arg0: string): HttpProtocolBuilder;
     contentTypeHeader(arg0: Func<io.gatling.javaapi.core.Session, string>): HttpProtocolBuilder;
     contentTypeHeader(arg0: string): HttpProtocolBuilder;
+    credentials(arg0: Credentials): HttpProtocolBuilder;
     digestAuth(
       arg0: Func<io.gatling.javaapi.core.Session, string>,
       arg1: Func<io.gatling.javaapi.core.Session, string>
@@ -4122,6 +4259,7 @@ declare namespace io.gatling.javaapi.http {
     disableWarmUp(): HttpProtocolBuilder;
     doNotTrackHeader(arg0: Func<io.gatling.javaapi.core.Session, string>): HttpProtocolBuilder;
     doNotTrackHeader(arg0: string): HttpProtocolBuilder;
+    enableCors(): HttpProtocolBuilder;
     enableHttp2(): HttpProtocolBuilder;
     equals(arg0: any /*java.lang.Object*/): boolean;
     header(
@@ -4247,6 +4385,7 @@ declare namespace io.gatling.javaapi.http {
       arg0: Func<io.gatling.javaapi.core.Session, boolean | null>
     ): any; /*io.gatling.javaapi.http.HttpRequestActionBuilder$UntypedCondition*/
     checkIf(arg0: string): any; /*io.gatling.javaapi.http.HttpRequestActionBuilder$UntypedCondition*/
+    credentials(arg0: Credentials): HttpRequestActionBuilder;
     digestAuth<T>(
       arg0: Func<io.gatling.javaapi.core.Session, string>,
       arg1: Func<io.gatling.javaapi.core.Session, string>
@@ -4254,6 +4393,7 @@ declare namespace io.gatling.javaapi.http {
     digestAuth<T>(arg0: Func<io.gatling.javaapi.core.Session, string>, arg1: string): T;
     digestAuth<T>(arg0: string, arg1: Func<io.gatling.javaapi.core.Session, string>): T;
     digestAuth<T>(arg0: string, arg1: string): T;
+    disableCors(): HttpRequestActionBuilder;
     disableFollowRedirect(): HttpRequestActionBuilder;
     disableUrlEncoding<T>(): T;
     enableFollowRedirect(): HttpRequestActionBuilder;
