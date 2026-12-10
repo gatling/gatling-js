@@ -13,6 +13,186 @@ import {
 } from "@gatling.io/core";
 
 import JvmPublishActionBuilder = io.gatling.javaapi.mqtt.PublishActionBuilder;
+import JvmSession = io.gatling.javaapi.core.Session;
+
+type JvmSessionTo<T> = Func<JvmSession, T>;
+
+/**
+ * The setters that the JVM PublishActionBuilder and PublishActionBuilder.Checkable have in common
+ */
+interface JvmPublishSetters<J> {
+  qosAtMostOnce(): J;
+  qosAtLeastOnce(): J;
+  qosExactlyOnce(): J;
+  retain(arg0: boolean): J;
+  userProperty(arg0: JvmSessionTo<string>, arg1: JvmSessionTo<string>): J;
+  userProperty(arg0: JvmSessionTo<string>, arg1: string): J;
+  userProperty(arg0: string, arg1: JvmSessionTo<string>): J;
+  userProperty(arg0: string, arg1: string): J;
+  contentType(arg0: JvmSessionTo<string>): J;
+  contentType(arg0: string): J;
+  responseTopic(arg0: JvmSessionTo<string>): J;
+  responseTopic(arg0: string): J;
+  correlationData(arg0: JvmSessionTo<string>): J;
+  correlationData(arg0: string): J;
+  correlationDataBytes(arg0: JvmSessionTo<bytearray>): J;
+  correlationDataBytes(arg0: bytearray): J;
+  messageExpiryInterval(arg0: java.time.Duration): J;
+  payloadFormatUtf8(): J;
+}
+
+/**
+ * The setters of a publish: QoS, retain flag and MQTT 5 properties
+ *
+ * @typeParam T - the type of the builder
+ */
+export interface PublishSetters<T> {
+  /**
+   * Use an at-most-once QoS
+   *
+   * @returns a new instance
+   */
+  qosAtMostOnce(): T;
+
+  /**
+   * Use an at-least-once QoS
+   *
+   * @returns a new instance
+   */
+  qosAtLeastOnce(): T;
+
+  /**
+   * Use an exactly-once QoS
+   *
+   * @returns a new instance
+   */
+  qosExactlyOnce(): T;
+
+  /**
+   * Set the retain flag, overriding the protocol's default
+   *
+   * @param retain - true to have the broker retain the message
+   * @returns a new instance
+   */
+  retain(retain: boolean): T;
+
+  /**
+   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
+   *
+   * @param name - the property name, expressed as a Gatling Expression Language String
+   * @param value - the property value, expressed as a Gatling Expression Language String
+   * @returns a new instance
+   */
+  userProperty(name: string, value: string): T;
+
+  /**
+   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
+   *
+   * @param name - the property name, expressed as a Gatling Expression Language String
+   * @param value - the property value, expressed as a function
+   * @returns a new instance
+   */
+  userProperty(name: string, value: (session: Session) => string): T;
+
+  /**
+   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
+   *
+   * @param name - the property name, expressed as a function
+   * @param value - the property value, expressed as a Gatling Expression Language String
+   * @returns a new instance
+   */
+  userProperty(name: (session: Session) => string, value: string): T;
+
+  /**
+   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
+   *
+   * @param name - the property name, expressed as a function
+   * @param value - the property value, expressed as a function
+   * @returns a new instance
+   */
+  userProperty(name: (session: Session) => string, value: (session: Session) => string): T;
+
+  /**
+   * MQTT 5 only: set the content type.
+   *
+   * @param contentType - the content type, expressed as a Gatling Expression Language String
+   * @returns a new instance
+   */
+  contentType(contentType: string): T;
+
+  /**
+   * MQTT 5 only: set the content type.
+   *
+   * @param contentType - the content type, expressed as a function
+   * @returns a new instance
+   */
+  contentType(contentType: (session: Session) => string): T;
+
+  /**
+   * MQTT 5 only: set the response topic.
+   *
+   * @param responseTopic - the response topic, expressed as a Gatling Expression Language String
+   * @returns a new instance
+   */
+  responseTopic(responseTopic: string): T;
+
+  /**
+   * MQTT 5 only: set the response topic.
+   *
+   * @param responseTopic - the response topic, expressed as a function
+   * @returns a new instance
+   */
+  responseTopic(responseTopic: (session: Session) => string): T;
+
+  /**
+   * MQTT 5 only: set the correlation data, encoded in UTF-8.
+   *
+   * @param correlationData - the correlation data, expressed as a Gatling Expression Language String
+   * @returns a new instance
+   */
+  correlationData(correlationData: string): T;
+
+  /**
+   * MQTT 5 only: set the correlation data, encoded in UTF-8.
+   *
+   * @param correlationData - the correlation data, expressed as a function
+   * @returns a new instance
+   */
+  correlationData(correlationData: (session: Session) => string): T;
+
+  /**
+   * MQTT 5 only: set the correlation data.
+   *
+   * @param correlationData - the correlation data bytes
+   * @returns a new instance
+   */
+  correlationDataBytes(correlationData: number[]): T;
+
+  /**
+   * MQTT 5 only: set the correlation data.
+   *
+   * @param correlationData - the correlation data bytes, expressed as a function
+   * @returns a new instance
+   */
+  correlationDataBytes(correlationData: (session: Session) => number[]): T;
+
+  /**
+   * MQTT 5 only: set how long the broker keeps the message for subscribers that haven't received it
+   * yet.
+   *
+   * @param interval - the message expiry interval
+   * @returns a new instance
+   */
+  messageExpiryInterval(interval: Duration): T;
+
+  /**
+   * MQTT 5 only: set the Payload Format Indicator, meaning the payload is UTF-8 encoded text.
+   * Brokers may validate it, and refuse the message with PAYLOAD_FORMAT_INVALID otherwise.
+   *
+   * @returns a new instance
+   */
+  payloadFormatUtf8(): T;
+}
 
 export namespace PublishActionBuilder {
   import JvmBase = io.gatling.javaapi.mqtt.PublishActionBuilder$Base;
@@ -28,35 +208,18 @@ export namespace PublishActionBuilder {
     message(body: Body): PublishActionBuilder;
   }
 
-  export interface Checkable extends ActionBuilder {
+  /**
+   * A publish with an expectation, that can still take checks. Setting the QoS, retain flag or MQTT
+   * 5 properties keeps it checkable.
+   */
+  export interface Checkable extends ActionBuilder, PublishSetters<Checkable> {
     /**
-     * Use an at-most-once QoS
-     *
-     * @returns a new ActionBuilder instance
-     */
-    qosAtMostOnce(): PublishActionBuilder;
-
-    /**
-     * Use an at-least-once QoS
-     *
-     * @returns a new ActionBuilder instance
-     */
-    qosAtLeastOnce(): PublishActionBuilder;
-
-    /**
-     * Use an exactly-once QoS
-     *
-     * @returns a new ActionBuilder instance
-     */
-    qosExactlyOnce(): PublishActionBuilder;
-
-    /**
-     * Apply some checks
+     * Apply some checks. Can only be called once.
      *
      * @param checks - the checks
      * @returns the next DSL step
      */
-    check(...checks: Array<CheckBuilder>): PublishActionBuilder.Checkable;
+    check(...checks: Array<CheckBuilder>): PublishActionBuilder;
   }
 
   export const wrapBase = (_underlying: JvmBase): PublishActionBuilder.Base => ({
@@ -65,12 +228,9 @@ export namespace PublishActionBuilder {
 
   export const wrapCheckable = (_underlying: JvmCheckable): PublishActionBuilder.Checkable => ({
     _underlying,
+    ...publishSettersImpl(_underlying, wrapCheckable),
 
-    qosAtMostOnce: () => wrapPublishActionBuilder(_underlying.qosAtMostOnce()),
-    qosAtLeastOnce: () => wrapPublishActionBuilder(_underlying.qosAtLeastOnce()),
-    qosExactlyOnce: () => wrapPublishActionBuilder(_underlying.qosExactlyOnce()),
-
-    check: (...checks) => wrapCheckable(_underlying.check(checks.map((cb) => cb._underlying)))
+    check: (...checks) => wrapPublishActionBuilder(_underlying.check(checks.map((cb) => cb._underlying)))
   });
 }
 
@@ -79,153 +239,7 @@ export namespace PublishActionBuilder {
  *
  * <p>Immutable, so all methods return a new occurrence and leave the original unmodified.
  */
-export interface PublishActionBuilder extends ActionBuilder {
-  /**
-   * Use an at-most-once QoS
-   *
-   * @returns a new ActionBuilder instance
-   */
-  qosAtMostOnce(): PublishActionBuilder;
-
-  /**
-   * Use an at-least-once QoS
-   *
-   * @returns a new ActionBuilder instance
-   */
-  qosAtLeastOnce(): PublishActionBuilder;
-
-  /**
-   * Use an exactly-once QoS
-   *
-   * @returns a new ActionBuilder instance
-   */
-  qosExactlyOnce(): PublishActionBuilder;
-
-  /**
-   * Set the retain flag, overriding the protocol's default
-   *
-   * @param retain - true to have the broker retain the message
-   * @returns a new ActionBuilder instance
-   */
-  retain(retain: boolean): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
-   *
-   * @param name - the property name, expressed as a Gatling Expression Language String
-   * @param value - the property value, expressed as a Gatling Expression Language String
-   * @returns a new ActionBuilder instance
-   */
-  userProperty(name: string, value: string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
-   *
-   * @param name - the property name, expressed as a Gatling Expression Language String
-   * @param value - the property value, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  userProperty(name: string, value: (session: Session) => string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
-   *
-   * @param name - the property name, expressed as a function
-   * @param value - the property value, expressed as a Gatling Expression Language String
-   * @returns a new ActionBuilder instance
-   */
-  userProperty(name: (session: Session) => string, value: string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: add a user property. Can be called several times, also with the same name.
-   *
-   * @param name - the property name, expressed as a function
-   * @param value - the property value, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  userProperty(name: (session: Session) => string, value: (session: Session) => string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the content type.
-   *
-   * @param contentType - the content type, expressed as a Gatling Expression Language String
-   * @returns a new ActionBuilder instance
-   */
-  contentType(contentType: string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the content type.
-   *
-   * @param contentType - the content type, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  contentType(contentType: (session: Session) => string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the response topic.
-   *
-   * @param responseTopic - the response topic, expressed as a Gatling Expression Language String
-   * @returns a new ActionBuilder instance
-   */
-  responseTopic(responseTopic: string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the response topic.
-   *
-   * @param responseTopic - the response topic, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  responseTopic(responseTopic: (session: Session) => string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the correlation data, encoded in UTF-8.
-   *
-   * @param correlationData - the correlation data, expressed as a Gatling Expression Language String
-   * @returns a new ActionBuilder instance
-   */
-  correlationData(correlationData: string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the correlation data, encoded in UTF-8.
-   *
-   * @param correlationData - the correlation data, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  correlationData(correlationData: (session: Session) => string): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the correlation data.
-   *
-   * @param correlationData - the correlation data bytes
-   * @returns a new ActionBuilder instance
-   */
-  correlationDataBytes(correlationData: number[]): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the correlation data.
-   *
-   * @param correlationData - the correlation data bytes, expressed as a function
-   * @returns a new ActionBuilder instance
-   */
-  correlationDataBytes(correlationData: (session: Session) => number[]): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set how long the broker keeps the message for subscribers that haven't received it
-   * yet.
-   *
-   * @param interval - the message expiry interval
-   * @returns a new ActionBuilder instance
-   */
-  messageExpiryInterval(interval: Duration): PublishActionBuilder;
-
-  /**
-   * MQTT 5 only: set the Payload Format Indicator, meaning the payload is UTF-8 encoded text.
-   * Brokers may validate it, and refuse the message with PAYLOAD_FORMAT_INVALID otherwise.
-   *
-   * @returns a new ActionBuilder instance
-   */
-  payloadFormatUtf8(): PublishActionBuilder;
-
+export interface PublishActionBuilder extends ActionBuilder, PublishSetters<PublishActionBuilder> {
   // Checkable
 
   /**
@@ -289,17 +303,18 @@ export interface PublishActionBuilder extends ActionBuilder {
   expect(timeout: Duration, expectedTopic: (session: Session) => string): PublishActionBuilder.Checkable;
 }
 
-const wrapPublishActionBuilder = (_underlying: JvmPublishActionBuilder): PublishActionBuilder => ({
-  _underlying,
+const publishSettersImpl = <J extends JvmPublishSetters<J>, T>(
+  _underlying: J,
+  wrap: (_underlying: J) => T
+): PublishSetters<T> => ({
+  qosAtMostOnce: () => wrap(_underlying.qosAtMostOnce()),
+  qosAtLeastOnce: () => wrap(_underlying.qosAtLeastOnce()),
+  qosExactlyOnce: () => wrap(_underlying.qosExactlyOnce()),
 
-  qosAtMostOnce: () => wrapPublishActionBuilder(_underlying.qosAtMostOnce()),
-  qosAtLeastOnce: () => wrapPublishActionBuilder(_underlying.qosAtLeastOnce()),
-  qosExactlyOnce: () => wrapPublishActionBuilder(_underlying.qosExactlyOnce()),
-
-  retain: (retain) => wrapPublishActionBuilder(_underlying.retain(retain)),
+  retain: (retain) => wrap(_underlying.retain(retain)),
 
   userProperty: (name: Expression<string>, value: Expression<string>) =>
-    wrapPublishActionBuilder(
+    wrap(
       typeof name === "function"
         ? typeof value === "function"
           ? _underlying.userProperty(underlyingSessionTo(name), underlyingSessionTo(value))
@@ -309,37 +324,42 @@ const wrapPublishActionBuilder = (_underlying: JvmPublishActionBuilder): Publish
           : _underlying.userProperty(name, value)
     ),
   contentType: (contentType: Expression<string>) =>
-    wrapPublishActionBuilder(
+    wrap(
       typeof contentType === "function"
         ? _underlying.contentType(underlyingSessionTo(contentType))
         : _underlying.contentType(contentType)
     ),
   responseTopic: (responseTopic: Expression<string>) =>
-    wrapPublishActionBuilder(
+    wrap(
       typeof responseTopic === "function"
         ? _underlying.responseTopic(underlyingSessionTo(responseTopic))
         : _underlying.responseTopic(responseTopic)
     ),
   correlationData: (correlationData: Expression<string>) =>
-    wrapPublishActionBuilder(
+    wrap(
       typeof correlationData === "function"
         ? _underlying.correlationData(underlyingSessionTo(correlationData))
         : _underlying.correlationData(correlationData)
     ),
   correlationDataBytes: (correlationData: Expression<number[]>) =>
-    wrapPublishActionBuilder(
+    wrap(
       typeof correlationData === "function"
         ? _underlying.correlationDataBytes(asByteArrayFunction(underlyingSessionTo(correlationData)))
         : _underlying.correlationDataBytes(asByteArray(correlationData))
     ),
   messageExpiryInterval: (interval) => {
     if (isDuration(interval)) {
-      return wrapPublishActionBuilder(_underlying.messageExpiryInterval(toJvmDuration(interval)));
+      return wrap(_underlying.messageExpiryInterval(toJvmDuration(interval)));
     }
 
     throw Error(`messageExpiryInterval() called with invalid argument ${interval}`);
   },
-  payloadFormatUtf8: () => wrapPublishActionBuilder(_underlying.payloadFormatUtf8()),
+  payloadFormatUtf8: () => wrap(_underlying.payloadFormatUtf8())
+});
+
+const wrapPublishActionBuilder = (_underlying: JvmPublishActionBuilder): PublishActionBuilder => ({
+  _underlying,
+  ...publishSettersImpl(_underlying, wrapPublishActionBuilder),
 
   // Checkable
 

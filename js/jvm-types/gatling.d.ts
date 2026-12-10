@@ -6300,14 +6300,33 @@ declare namespace io.gatling.javaapi.mqtt {
 declare namespace io.gatling.javaapi.mqtt {
   class PublishActionBuilder$Checkable /* extends java.lang.Object implements io.gatling.javaapi.core.ActionBuilder*/ {
     asScala(): any; /*io.gatling.core.action.builder.ActionBuilder*/
-    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): PublishActionBuilder$Checkable;
-    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): PublishActionBuilder$Checkable;
+    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): PublishActionBuilder;
+    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): PublishActionBuilder;
+    contentType(arg0: Func<io.gatling.javaapi.core.Session, string>): PublishActionBuilder$Checkable;
+    contentType(arg0: string): PublishActionBuilder$Checkable;
+    correlationData(arg0: Func<io.gatling.javaapi.core.Session, string>): PublishActionBuilder$Checkable;
+    correlationData(arg0: string): PublishActionBuilder$Checkable;
+    correlationDataBytes(arg0: Func<io.gatling.javaapi.core.Session, bytearray>): PublishActionBuilder$Checkable;
+    correlationDataBytes(arg0: bytearray): PublishActionBuilder$Checkable;
     equals(arg0: any /*java.lang.Object*/): boolean;
-    qosAtLeastOnce(): PublishActionBuilder;
-    qosAtMostOnce(): PublishActionBuilder;
-    qosExactlyOnce(): PublishActionBuilder;
+    messageExpiryInterval(arg0: java.time.Duration): PublishActionBuilder$Checkable;
+    messageExpiryInterval(arg0: long): PublishActionBuilder$Checkable;
+    payloadFormatUtf8(): PublishActionBuilder$Checkable;
+    qosAtLeastOnce(): PublishActionBuilder$Checkable;
+    qosAtMostOnce(): PublishActionBuilder$Checkable;
+    qosExactlyOnce(): PublishActionBuilder$Checkable;
+    responseTopic(arg0: Func<io.gatling.javaapi.core.Session, string>): PublishActionBuilder$Checkable;
+    responseTopic(arg0: string): PublishActionBuilder$Checkable;
+    retain(arg0: boolean): PublishActionBuilder$Checkable;
     toChainBuilder(): io.gatling.javaapi.core.ChainBuilder;
     toString(): string;
+    userProperty(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: Func<io.gatling.javaapi.core.Session, string>
+    ): PublishActionBuilder$Checkable;
+    userProperty(arg0: Func<io.gatling.javaapi.core.Session, string>, arg1: string): PublishActionBuilder$Checkable;
+    userProperty(arg0: string, arg1: Func<io.gatling.javaapi.core.Session, string>): PublishActionBuilder$Checkable;
+    userProperty(arg0: string, arg1: string): PublishActionBuilder$Checkable;
   } // end PublishActionBuilder$Checkable
 } // end namespace io.gatling.javaapi.mqtt
 declare namespace io.gatling.javaapi.mqtt {
@@ -6361,12 +6380,20 @@ declare namespace io.gatling.javaapi.mqtt {
 declare namespace io.gatling.javaapi.mqtt {
   class SubscribeActionBuilder$Checkable /* extends java.lang.Object implements io.gatling.javaapi.core.ActionBuilder*/ {
     asScala(): any; /*io.gatling.core.action.builder.ActionBuilder*/
-    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): SubscribeActionBuilder$Checkable;
-    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): SubscribeActionBuilder$Checkable;
+    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): SubscribeActionBuilder;
+    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): SubscribeActionBuilder;
     equals(arg0: any /*java.lang.Object*/): boolean;
-    qosAtLeastOnce(): SubscribeActionBuilder;
-    qosAtMostOnce(): SubscribeActionBuilder;
-    qosExactlyOnce(): SubscribeActionBuilder;
+    noLocal(): SubscribeActionBuilder$Checkable;
+    qosAtLeastOnce(): SubscribeActionBuilder$Checkable;
+    qosAtMostOnce(): SubscribeActionBuilder$Checkable;
+    qosExactlyOnce(): SubscribeActionBuilder$Checkable;
+    retainAsPublished(): SubscribeActionBuilder$Checkable;
+    retainHandlingDontSend(): SubscribeActionBuilder$Checkable;
+    retainHandlingSendAtNewSubscribe(): SubscribeActionBuilder$Checkable;
+    retainHandlingSendAtSubscribe(): SubscribeActionBuilder$Checkable;
+    subscriptionIdentifier(arg0: Func<io.gatling.javaapi.core.Session, int | null>): SubscribeActionBuilder$Checkable;
+    subscriptionIdentifier(arg0: int): SubscribeActionBuilder$Checkable;
+    subscriptionIdentifier(arg0: string): SubscribeActionBuilder$Checkable;
     toChainBuilder(): io.gatling.javaapi.core.ChainBuilder;
     toString(): string;
   } // end SubscribeActionBuilder$Checkable
