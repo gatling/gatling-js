@@ -130,6 +130,22 @@ scenario("MQTT Test").exec(
     .subscribe("#{myTopic}")
     .subscriptionIdentifier((session) => session.get<number>("subscriptionId"))
     .expect(1),
+  mqtt("Subscribing")
+    .subscribe("#{myTopic}")
+    .await(1)
+    .qosAtMostOnce()
+    .qosAtLeastOnce()
+    .qosExactlyOnce()
+    .noLocal()
+    .retainAsPublished()
+    .retainHandlingSendAtSubscribe()
+    .retainHandlingSendAtNewSubscribe()
+    .retainHandlingDontSend()
+    .subscriptionIdentifier(1)
+    .subscriptionIdentifier("#{subscriptionId}")
+    .subscriptionIdentifier((session) => session.get<number>("subscriptionId"))
+    .check(jsonPath("$.error").notExists())
+    .qosAtLeastOnce(),
   mqtt("Unsubscribing").unsubscribe("#{myTopic2}"),
   mqtt("Unsubscribing").unsubscribe((session) => session.get<string>("myTopic2")),
   mqtt("Publishing")
@@ -192,6 +208,34 @@ scenario("MQTT Test").exec(
       bodyString().is(""),
       bodyBytes().is([102, 111, 111]) // FIXME "foo".getBytes(UTF_8)
     ),
+  mqtt("Publishing")
+    .publish("#{myTopic}")
+    .message(StringBody("#{myPayload}"))
+    .expect(1)
+    .qosAtMostOnce()
+    .qosAtLeastOnce()
+    .qosExactlyOnce()
+    .retain(true)
+    .userProperty("name", "value")
+    .userProperty("name", (session) => session.get<string>("value"))
+    .userProperty((session) => session.get<string>("name"), "value")
+    .userProperty(
+      (session) => session.get<string>("name"),
+      (session) => session.get<string>("value")
+    )
+    .contentType("application/json")
+    .contentType((session) => session.get<string>("contentType"))
+    .responseTopic("#{responseTopic}")
+    .responseTopic((session) => session.get<string>("responseTopic"))
+    .correlationData("#{correlationData}")
+    .correlationData((session) => session.get<string>("correlationData"))
+    .correlationDataBytes([102, 111, 111])
+    .correlationDataBytes((session) => [102, 111, 111])
+    .messageExpiryInterval(60)
+    .messageExpiryInterval({ amount: 1, unit: "minutes" })
+    .payloadFormatUtf8()
+    .check(jsonPath("$.error").notExists())
+    .retain(false),
   //bodyStream()
   //  .transform(
   //    is -> {
