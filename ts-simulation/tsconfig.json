@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "outDir": "./target",
-    "lib": ["es2024", "ESNext.Array", "ESNext.Collection", "ESNext.Error", "ESNext.Iterator", "ESNext.Promise", "DOM"],
-    "target": "es2024",
+    "lib": ["es2025", "ESNext.Array", "ESNext.Collection", "ESNext.Error", "DOM"],
+    "target": "es2025",
     "module": "nodenext",
     "moduleResolution": "node16",
     "strict": true,
