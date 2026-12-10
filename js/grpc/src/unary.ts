@@ -1,4 +1,14 @@
-import { ActionBuilder, CheckBuilder, Duration, isDuration, Session, toJvmDuration } from "@gatling.io/core";
+import {
+  ActionBuilder,
+  CheckBuilder,
+  Condition,
+  Duration,
+  Session,
+  isDuration,
+  toJvmDuration,
+  underlyingSessionTo,
+  wrapCondition
+} from "@gatling.io/core";
 
 import { underlyingSessionToJvmDynamicMessage, wrapToJvmDynamicMessage } from "./dynamic";
 import { GrpcHeaders, wrapGrpcHeaders } from "./headers";
@@ -13,6 +23,20 @@ export interface GrpcUnaryActionBuilder extends GrpcHeaders<GrpcUnaryActionBuild
   //callCredentials(credentials: (session: Session) => CallCredentials): GrpcUnaryActionBuilder;
   // FIXME Force GrpcCheck?
   check(...checks: CheckBuilder[]): GrpcUnaryActionBuilder;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a Gatling Expression Language String
+   * @returns the next DSL step
+   */
+  checkIf(condition: string): Condition<GrpcUnaryActionBuilder>;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a function
+   * @returns the next DSL step
+   */
+  checkIf(condition: (session: Session) => boolean): Condition<GrpcUnaryActionBuilder>;
   deadlineAfter(duration: Duration): GrpcUnaryActionBuilder;
 }
 
@@ -28,6 +52,13 @@ const wrapGrpcUnaryActionBuilder = (_underlying: JvmGrpcUnaryActionBuilder<any, 
           : _underlying.callCredentials(credentials as any)
     ),*/
   check: (...checks) => wrapGrpcUnaryActionBuilder(_underlying.check(checks.map((check) => check._underlying))),
+  checkIf: (condition: string | ((session: Session) => boolean)) =>
+    wrapCondition(
+      typeof condition === "function"
+        ? _underlying.checkIf(underlyingSessionTo(condition))
+        : _underlying.checkIf(condition),
+      wrapGrpcUnaryActionBuilder
+    ),
   deadlineAfter: (duration) => {
     if (isDuration(duration)) {
       return wrapGrpcUnaryActionBuilder(_underlying.deadlineAfter(toJvmDuration(duration)));
