@@ -14,6 +14,7 @@ import {
   underlyingSessionTransform
 } from "@gatling.io/core";
 
+import { Credentials, toJvmCredentials } from "@gatling.io/http";
 import { WithVariables, withVariables } from "./variables";
 
 import JvmGraphQlDynamicRequestActionBuilder = io.gatling.javaapi.graphql.GraphQlDynamicRequestActionBuilder;
@@ -146,6 +147,23 @@ export interface GraphQlRequestActionBuilderBase<T> extends WithVariables<T> {
   ignoreProtocolChecks(): T;
 
   /**
+   * Override the HTTP protocol's credentials mode for this request, like Apollo Client's
+   * `credentials` option, passed to `fetch`. Only applies when CORS is enabled on the HTTP protocol.
+   *
+   * @param credentials - the credentials mode
+   * @returns a new instance
+   */
+  credentials(credentials: Credentials): T;
+
+  /**
+   * Don't apply CORS to this request even though it's enabled on the HTTP protocol: no preflight
+   * and no CORS check of the response.
+   *
+   * @returns a new instance
+   */
+  disableCors(): T;
+
+  /**
    * Define a request timeout that overrides the one defined in gatling.conf
    *
    * @param timeout - the timeout, as a duration
@@ -184,6 +202,8 @@ export const graphQlRequestActionBuilderBaseImpl = <T, J extends JvmGraphQlReque
   silent: (): T => wrap(jvmBuilder.silent()),
   notSilent: (): T => wrap(jvmBuilder.notSilent()),
   ignoreProtocolChecks: (): T => wrap(jvmBuilder.ignoreProtocolChecks()),
+  credentials: (credentials: Credentials): T => wrap(jvmBuilder.credentials(toJvmCredentials(credentials))),
+  disableCors: (): T => wrap(jvmBuilder.disableCors()),
   requestTimeout: (timeout: Duration): T => wrap(jvmBuilder.requestTimeout(toJvmDuration(timeout)))
 });
 

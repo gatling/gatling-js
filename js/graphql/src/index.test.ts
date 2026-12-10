@@ -73,7 +73,9 @@ graphql
   .requestTimeout(10)
   .silent()
   .notSilent()
-  .ignoreProtocolChecks();
+  .ignoreProtocolChecks()
+  .credentials("include")
+  .disableCors();
 // @ts-expect-error overGet isn't supported with dynamic documents
 graphql.dynamicDocument("dynamic", "#{document}").overGet();
 
@@ -112,7 +114,9 @@ graphql
   .requestTimeout({ amount: 10, unit: "seconds" })
   .silent()
   .notSilent()
-  .ignoreProtocolChecks();
+  .ignoreProtocolChecks()
+  .credentials("include")
+  .disableCors();
 graphql.query("query GetUser($id: ID!) { user(id: $id) { name } }").variable("id", 42).overGet();
 
 // checks
