@@ -1,12 +1,14 @@
 import {
   ActionBuilder,
   CheckBuilder,
+  Condition,
   Duration,
   Session,
   isDuration,
   toJvmDuration,
   underlyingBiSessionTransform,
   underlyingSessionTo,
+  wrapCondition,
   wrapActionBuilder
 } from "@gatling.io/core";
 
@@ -38,6 +40,20 @@ export interface GrpcClientStreamingServiceBuilder extends GrpcHeaders<GrpcClien
   //callCredentials(credentials: (session: Session) => CallCredentials): GrpcClientStreamingServiceBuilder;
   // FIXME Force GrpcCheck?
   check(...checks: CheckBuilder[]): GrpcClientStreamingServiceBuilder;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a Gatling Expression Language String
+   * @returns the next DSL step
+   */
+  checkIf(condition: string): Condition<GrpcClientStreamingServiceBuilder>;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a function
+   * @returns the next DSL step
+   */
+  checkIf(condition: (session: Session) => boolean): Condition<GrpcClientStreamingServiceBuilder>;
   deadlineAfter(duration: Duration): GrpcClientStreamingServiceBuilder;
   messageRequestName(messageRequestName: string): GrpcClientStreamingServiceBuilder;
   messageRequestName(messageRequestName: (session: Session) => string): GrpcClientStreamingServiceBuilder;
@@ -70,6 +86,13 @@ export const wrapGrpcClientStreamingServiceBuilder =
       // Chainable methods / global stream configuration
       // FIXME callCredentials
       check: (...checks) => wrap(_underlying.check(checks.map((check) => check._underlying))),
+      checkIf: (condition: string | ((session: Session) => boolean)) =>
+        wrapCondition(
+          typeof condition === "function"
+            ? _underlying.checkIf(underlyingSessionTo(condition))
+            : _underlying.checkIf(condition),
+          wrap
+        ),
       deadlineAfter: (duration) => {
         if (isDuration(duration)) {
           return wrap(_underlying.deadlineAfter(toJvmDuration(duration)));

@@ -1,12 +1,14 @@
 import {
   ActionBuilder,
   CheckBuilder,
+  Condition,
   Duration,
   Session,
   isDuration,
   toJvmDuration,
   underlyingBiSessionTransform,
   underlyingSessionTo,
+  wrapCondition,
   wrapActionBuilder,
   underlyingJvmXToXWithSessionToSession,
   underlyingJvmXToXWithBiSessionToSession
@@ -42,6 +44,20 @@ export interface GrpcBidirectionalStreamingServiceBuilder extends GrpcHeaders<Gr
   //callCredentials(credentials: (session: Session) => CallCredentials): GrpcBidirectionalStreamingServiceBuilder;
   // FIXME Force GrpcCheck?
   check(...checks: CheckBuilder[]): GrpcBidirectionalStreamingServiceBuilder;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a Gatling Expression Language String
+   * @returns the next DSL step
+   */
+  checkIf(condition: string): Condition<GrpcBidirectionalStreamingServiceBuilder>;
+  /**
+   * Define some checks to be applied only if some condition holds true
+   *
+   * @param condition - the condition, expressed as a function
+   * @returns the next DSL step
+   */
+  checkIf(condition: (session: Session) => boolean): Condition<GrpcBidirectionalStreamingServiceBuilder>;
   deadlineAfter(duration: Duration): GrpcBidirectionalStreamingServiceBuilder;
   messageRequestName(messageRequestName: string): GrpcBidirectionalStreamingServiceBuilder;
   messageRequestName(messageRequestName: (session: Session) => string): GrpcBidirectionalStreamingServiceBuilder;
@@ -84,6 +100,13 @@ export const wrapGrpcBidirectionalStreamingServiceBuilder =
       // Chainable methods / global stream configuration
       // FIXME callCredentials
       check: (...checks) => wrap(_underlying.check(checks.map((check) => check._underlying))),
+      checkIf: (condition: string | ((session: Session) => boolean)) =>
+        wrapCondition(
+          typeof condition === "function"
+            ? _underlying.checkIf(underlyingSessionTo(condition))
+            : _underlying.checkIf(condition),
+          wrap
+        ),
       deadlineAfter: (duration) => {
         if (isDuration(duration)) {
           return wrap(_underlying.deadlineAfter(toJvmDuration(duration)));
