@@ -441,6 +441,7 @@ interface CoreDslStatic {
   disabledPauses: io.gatling.javaapi.core.PauseType;
   exponentialPauses: io.gatling.javaapi.core.PauseType;
   readonly gzipBody: Func<io.gatling.javaapi.core.Body, io.gatling.javaapi.core.Body$WithBytes>;
+  readonly slo: io.gatling.javaapi.core.Slo$Scopes;
   details(...arg0: string[]): io.gatling.javaapi.core.Assertion$WithPath;
   forAll(): io.gatling.javaapi.core.Assertion$WithPath;
   global(): io.gatling.javaapi.core.Assertion$WithPath;
@@ -1233,7 +1234,7 @@ interface CoreDslStatic {
     arg0: Func<io.gatling.javaapi.core.Session, int | null>,
     arg1: string
   ): io.gatling.javaapi.core.loop.Repeat$On<io.gatling.javaapi.core.ChainBuilder>;
-  registerJmesPathFunctions(...arg0: any /*io.burt.jmespath.function.Function*/[]): void;
+  registerJmesPathFunctions(...arg0: any /*io.gatling.jmespath.function.Function*/[]): void;
   registerPebbleExtensions(...arg0: any /*io.pebbletemplates.pebble.extension.Extension*/[]): void;
 }
 
@@ -1245,6 +1246,19 @@ interface CounterBuilderStatic {
 }
 
 export const CounterBuilder: CounterBuilderStatic = Java.type("io.gatling.javaapi.core.CounterBuilder");
+
+interface CredentialsStatic {
+  readonly OMIT: io.gatling.javaapi.http.Credentials;
+  readonly SAME_ORIGIN: io.gatling.javaapi.http.Credentials;
+  readonly INCLUDE: io.gatling.javaapi.http.Credentials;
+
+  readonly class: any;
+  valueOf<T>(arg0: java.lang.Class<T>, arg1: string): T;
+  valueOf(arg0: string): io.gatling.javaapi.http.Credentials;
+  values(): io.gatling.javaapi.http.Credentials[];
+}
+
+export const Credentials: CredentialsStatic = Java.type("io.gatling.javaapi.http.Credentials");
 
 interface Descriptors$DescriptorStatic {
   readonly class: any;
@@ -1812,6 +1826,14 @@ export const GrpcUnaryServiceBuilder: GrpcUnaryServiceBuilderStatic = Java.type(
   "io.gatling.javaapi.grpc.GrpcUnaryServiceBuilder"
 );
 
+interface GrpcUntypedConditionStatic {
+  readonly class: any;
+}
+
+export const GrpcUntypedCondition: GrpcUntypedConditionStatic = Java.type(
+  "io.gatling.javaapi.grpc.GrpcUntypedCondition"
+);
+
 interface HttpDslStatic {
   readonly class: any;
   // readonly http:io.gatling.javaapi.http.HttpProtocolBuilder;
@@ -1850,6 +1872,10 @@ interface HttpDslStatic {
   headerRegex(
     arg0: Func<io.gatling.javaapi.core.Session, any /*java.lang.CharSequence*/>,
     arg1: Func<io.gatling.javaapi.core.Session, string>
+  ): io.gatling.javaapi.core.CheckBuilder$CaptureGroupCheckBuilder;
+  rawHeadersRegex(arg0: string): io.gatling.javaapi.core.CheckBuilder$CaptureGroupCheckBuilder;
+  rawHeadersRegex(
+    arg0: Func<io.gatling.javaapi.core.Session, string>
   ): io.gatling.javaapi.core.CheckBuilder$CaptureGroupCheckBuilder;
   status(): io.gatling.javaapi.core.CheckBuilder$Find<int | null>;
   currentLocation(): io.gatling.javaapi.core.CheckBuilder$Find<string>;
@@ -3094,20 +3120,22 @@ interface RequestStatic {
     arg2: any /*io.gatling.http.client.uri.Uri*/,
     arg3: io.netty.handler.codec.http.HttpHeaders,
     arg4: java.util.List<io.netty.handler.codec.http.cookie.Cookie>,
-    arg5: io.gatling.http.client.body.RequestBody,
-    arg6: long,
-    arg7: boolean,
-    arg8: any /*io.gatling.http.client.LocalAddresses*/,
-    arg9: any /*io.gatling.http.client.realm.Realm*/,
-    arg10: any /*io.gatling.http.client.proxy.ProxyServer*/,
-    arg11: string,
+    arg5: string,
+    arg6: io.gatling.http.client.body.RequestBody,
+    arg7: long,
+    arg8: boolean,
+    arg9: any /*io.gatling.http.client.LocalAddresses*/,
+    arg10: any /*io.gatling.http.client.realm.Realm*/,
+    arg11: any /*io.gatling.http.client.proxy.ProxyServer*/,
     arg12: string,
-    arg13: Func<io.gatling.http.client.Request, io.gatling.http.client.Request>,
-    arg14: any /*io.gatling.http.client.resolver.InetAddressNameResolver*/,
-    arg15: boolean,
-    arg16: any /*io.gatling.http.client.Http2PriorKnowledge*/,
-    arg17: any /*io.gatling.http.client.Http2FlowControlWindows*/,
-    arg18: string
+    arg13: string,
+    arg14: Func<io.gatling.http.client.Request, io.gatling.http.client.Request>,
+    arg15: any /*io.gatling.http.client.resolver.InetAddressNameResolver*/,
+    arg16: boolean,
+    arg17: any /*io.gatling.http.client.Http2PriorKnowledge*/,
+    arg18: any /*io.gatling.http.client.Http2FlowControlWindows*/,
+    arg19: string,
+    arg20: any /*io.gatling.http.client.referrer.Referrer*/
   ): io.gatling.http.client.Request;
 }
 
@@ -3235,6 +3263,42 @@ interface SimulationStatic {
 }
 
 export const Simulation: SimulationStatic = Java.type("io.gatling.javaapi.core.Simulation");
+
+interface Slo$ConditionStepStatic {
+  readonly class: any;
+}
+
+export const Slo$ConditionStep: Slo$ConditionStepStatic = Java.type("io.gatling.javaapi.core.Slo$ConditionStep");
+
+interface Slo$GroupScopeStatic {
+  readonly class: any;
+}
+
+export const Slo$GroupScope: Slo$GroupScopeStatic = Java.type("io.gatling.javaapi.core.Slo$GroupScope");
+
+interface Slo$RequestScopeStatic {
+  readonly class: any;
+}
+
+export const Slo$RequestScope: Slo$RequestScopeStatic = Java.type("io.gatling.javaapi.core.Slo$RequestScope");
+
+interface Slo$ScopesStatic {
+  readonly class: any;
+}
+
+export const Slo$Scopes: Slo$ScopesStatic = Java.type("io.gatling.javaapi.core.Slo$Scopes");
+
+interface Slo$StatStepStatic {
+  readonly class: any;
+}
+
+export const Slo$StatStep: Slo$StatStepStatic = Java.type("io.gatling.javaapi.core.Slo$StatStep");
+
+interface SloStatic {
+  readonly class: any;
+}
+
+export const Slo: SloStatic = Java.type("io.gatling.javaapi.core.Slo");
 
 interface Sse$PrefixStatic {
   readonly class: any;
