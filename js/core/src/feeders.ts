@@ -74,6 +74,21 @@ export interface FeederBuilder<T> extends Wrapper<JvmFeederBuilder<T>> {
    * @returns a new FeederBuilder
    */
   shard(): FeederBuilder<T>;
+
+  /**
+   * Have each virtual user walk the records on its own, as if it had its own private copy of the
+   * feeder, instead of sharing one single sequence of records with all the other virtual users. The
+   * strategy applies to each virtual user independently, eg with queue, each virtual user gets the
+   * first record on its first feed, and the run is stopped once a virtual user has consumed all the
+   * records.
+   *
+   * Records are always loaded in memory, once, and shared by all the virtual users, which only
+   * track their position in their Session. Their number is hence capped by
+   * `gatling.core.feederPerUserMaxRecords`.
+   *
+   * @returns a new FeederBuilder
+   */
+  perUser(): FeederBuilder<T>;
 }
 
 export const wrapFeederBuilder = <T>(_underlying: JvmFeederBuilder<T>): FeederBuilder<T> => ({
@@ -84,7 +99,8 @@ export const wrapFeederBuilder = <T>(_underlying: JvmFeederBuilder<T>): FeederBu
   circular: () => wrapFeederBuilder(_underlying.circular()),
   transform: (f: (name: string, value: T) => unknown) => wrapFeederBuilder(_underlying.transform(f)),
   recordsCount: () => _underlying.recordsCount(),
-  shard: () => wrapFeederBuilder(_underlying.shard())
+  shard: () => wrapFeederBuilder(_underlying.shard()),
+  perUser: () => wrapFeederBuilder(_underlying.perUser())
 });
 
 export interface FileBasedFeederBuilder<T> extends FeederBuilder<T> {
@@ -93,6 +109,7 @@ export interface FileBasedFeederBuilder<T> extends FeederBuilder<T> {
   shuffle(): FileBasedFeederBuilder<T>;
   circular(): FileBasedFeederBuilder<T>;
   shard(): FileBasedFeederBuilder<T>;
+  perUser(): FileBasedFeederBuilder<T>;
   unzip(): FileBasedFeederBuilder<T>;
 }
 
@@ -107,6 +124,7 @@ export const wrapFileBasedFeederBuilder = <T>(
   transform: (f: (name: string, value: T) => unknown) => wrapFeederBuilder(_underlying.transform(f)),
   recordsCount: () => _underlying.recordsCount(),
   shard: () => wrapFileBasedFeederBuilder(_underlying.shard()),
+  perUser: () => wrapFileBasedFeederBuilder(_underlying.perUser()),
   unzip: () => wrapFileBasedFeederBuilder(_underlying.unzip())
 });
 
@@ -116,6 +134,7 @@ export interface SeparatedValuesFeederBuilder<T> extends FileBasedFeederBuilder<
   shuffle(): SeparatedValuesFeederBuilder<T>;
   circular(): SeparatedValuesFeederBuilder<T>;
   shard(): SeparatedValuesFeederBuilder<T>;
+  perUser(): SeparatedValuesFeederBuilder<T>;
   unzip(): SeparatedValuesFeederBuilder<T>;
 
   /**
@@ -140,6 +159,7 @@ export const wrapSeparatedValuesFeederBuilder = <T>(
   transform: (f: (name: string, value: T) => unknown) => wrapFeederBuilder(_underlying.transform(f)),
   recordsCount: () => _underlying.recordsCount(),
   shard: () => wrapSeparatedValuesFeederBuilder(_underlying.shard()),
+  perUser: () => wrapSeparatedValuesFeederBuilder(_underlying.perUser()),
   unzip: () => wrapSeparatedValuesFeederBuilder(_underlying.unzip()),
   headers: (firstHeader, ...otherHeaders) =>
     wrapSeparatedValuesFeederBuilder(_underlying.headers(firstHeader, ...otherHeaders))
