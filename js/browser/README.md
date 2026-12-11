@@ -27,6 +27,22 @@ export default simulation((setUp) => {
 });
 ```
 
+## Recording a simulation
+
+Instead of writing a simulation by hand, click through your application in a real browser and let the browser recorder
+generate it:
+
+```bash
+npx gatling browser-recorder --url https://ecomm.gatling.io --name Shop
+```
+
+A Chromium window opens on the url. Do what a user does, then close the window (or press Enter in the console): the
+recorder writes the recording, `recordings/Shop.recording.json`, to commit with the code, generates
+`src/ShopChains.ts` (a chain per page) and `src/ShopSimulation.gatling.ts` (or `.js` in a JavaScript project), and
+replays the steps headless once to validate them. The generated code is yours: recording again never overwrites a file
+you edited. Give the recorder's other options after `--`, for example `-- --list-steps` and `-- --from 3` to re-record
+an existing recording from a step, or `-- --repair` to repair its broken locators.
+
 ## Coming from Playwright
 
 Locators, actions, option objects and assertions have Playwright for JavaScript's names and shapes, so Playwright code
