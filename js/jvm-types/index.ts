@@ -106,6 +106,22 @@ interface BodyStatic {
 
 export const Body: BodyStatic = Java.type("io.gatling.javaapi.core.Body");
 
+interface BrowserDslStatic {
+  readonly class: any;
+  // readonly browser:io.gatling.javaapi.browser.BrowserProtocolBuilder;
+  readonly page: io.gatling.javaapi.browser.Page;
+  browser(arg0: string): io.gatling.javaapi.browser.Browser;
+  browser(arg0: Func<io.gatling.javaapi.core.Session, string>): io.gatling.javaapi.browser.Browser;
+  assertThat(arg0: io.gatling.javaapi.browser.Locator): io.gatling.javaapi.browser.LocatorAssertions;
+  assertThat(arg0: io.gatling.javaapi.browser.Page): io.gatling.javaapi.browser.PageAssertions;
+  browserClose(): io.gatling.javaapi.core.ActionBuilder;
+  browserClosePage(): io.gatling.javaapi.core.ActionBuilder;
+  browserExportCookiesToHttp(): io.gatling.javaapi.core.ActionBuilder;
+  browserSwitchToPage(arg0: int): io.gatling.javaapi.core.ActionBuilder;
+}
+
+export const BrowserDsl: BrowserDslStatic = Java.type("io.gatling.javaapi.browser.BrowserDsl");
+
 interface CallCredentialsStatic {
   readonly class: any;
   new (): io.grpc.CallCredentials;

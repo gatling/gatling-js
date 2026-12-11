@@ -12,6 +12,7 @@ val graalvmJdkTag = "graal-25.6.5.1"
 val graalvmJdkVersion = "25i6-25.0.5.1"
 val graalvmJsVersion = "25.6.5.1"
 val gatlingVersion = "3.17.0-M8"
+val gatlingBrowserVersion = "3.17.0-M9"
 val gatlingGraphqlVersion = "3.17.0-M4"
 val gatlingJdbcVersion = "3.16.1.1"
 val gatlingGrpcVersion = "3.17.0-M4"
@@ -65,6 +66,7 @@ lazy val adapter = (project in file("adapter"))
            |    core: "$gatlingVersion",
            |    enterprisePluginCommons: "$gatlingEnterprisePluginCommonsVersion",
            |    jsAdapter: "$jsAdapterVersion",
+           |    browser: "$gatlingBrowserVersion",
            |    graphql: "$gatlingGraphqlVersion",
            |    jdbc: "$gatlingJdbcVersion",
            |    grpc: "$gatlingGrpcVersion",
@@ -95,6 +97,7 @@ lazy val java2ts = (project in file("java2ts"))
   .settings(
     name := "gatling-java2ts",
     libraryDependencies ++= Seq(
+      "io.gatling" % "gatling-browser-java" % gatlingBrowserVersion,
       "io.gatling" % "gatling-core-java"    % gatlingVersion,
       "io.gatling" % "gatling-graphql-java" % gatlingGraphqlVersion,
       "io.gatling" % "gatling-grpc-java"    % gatlingGrpcVersion,

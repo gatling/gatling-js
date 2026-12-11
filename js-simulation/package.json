@@ -6,6 +6,7 @@
   "main": "target/bundle",
   "dependencies": {
     "@gatling.io/core": "3.16.102",
+    "@gatling.io/browser": "3.16.102",
     "@gatling.io/graphql": "3.16.102",
     "@gatling.io/grpc": "3.16.102",
     "@gatling.io/http": "3.16.102",
@@ -26,7 +27,8 @@
     "setup": "gatling install",
     "build": "gatling build",
     "start": "gatling run",
-    "recorder": "gatling recorder"
+    "recorder": "gatling recorder",
+    "browser-recorder": "gatling browser-recorder"
   },
   "gatling": {
     "jvmDependencies": {

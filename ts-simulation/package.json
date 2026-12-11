@@ -6,6 +6,7 @@
   "main": "target/bundle",
   "dependencies": {
     "@gatling.io/core": "3.16.102",
+    "@gatling.io/browser": "3.16.102",
     "@gatling.io/graphql": "3.16.102",
     "@gatling.io/grpc": "3.16.102",
     "@gatling.io/http": "3.16.102",
@@ -28,7 +29,8 @@
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && gatling build --typescript",
     "start": "gatling run",
-    "recorder": "gatling recorder --typescript"
+    "recorder": "gatling recorder --typescript",
+    "browser-recorder": "gatling browser-recorder --typescript"
   },
   "gatling": {
     "jvmDependencies": {

@@ -271,6 +271,885 @@ declare namespace io.gatling.http.response {
     string(): string;
   } // end ResponseBody
 } // end namespace io.gatling.http.response
+declare namespace io.gatling.javaapi.browser {
+  class Browser /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    on(...arg0: BrowserStep[]): io.gatling.javaapi.core.ActionBuilder;
+    on(arg0: java.util.List<BrowserStep>): io.gatling.javaapi.core.ActionBuilder;
+    toString(): string;
+  } // end Browser
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class BrowserAction /* extends BrowserStep*/ {
+    asScala(): any; /*io.gatling.browser.dsl.BrowserAction*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end BrowserAction
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class BrowserDsl /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end BrowserDsl
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class BrowserProtocolBuilder /* extends java.lang.Object implements io.gatling.javaapi.core.ProtocolBuilder*/ {
+    acceptDialogs(): BrowserProtocolBuilder;
+    applicationHosts(arg0: string, ...arg1: string[]): BrowserProtocolBuilder;
+    args(...arg0: string[]): BrowserProtocolBuilder;
+    autoCpuSplit(arg0: boolean): BrowserProtocolBuilder;
+    blockHosts(...arg0: string[]): BrowserProtocolBuilder;
+    blockKnownThirdParties(): BrowserProtocolBuilder;
+    browserUsersPerCpu(arg0: double): BrowserProtocolBuilder;
+    browsersPath(arg0: string): BrowserProtocolBuilder;
+    channel(arg0: string): BrowserProtocolBuilder;
+    chromium(): BrowserProtocolBuilder;
+    colorScheme(arg0: any /*io.gatling.javaapi.browser.ColorScheme*/): BrowserProtocolBuilder;
+    cpus(arg0: string): BrowserProtocolBuilder;
+    defaultTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
+    defaultTimeout(arg0: long): BrowserProtocolBuilder;
+    device(arg0: string): BrowserProtocolBuilder;
+    dismissDialogs(): BrowserProtocolBuilder;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    executablePath(arg0: string): BrowserProtocolBuilder;
+    expectTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
+    expectTimeout(arg0: long): BrowserProtocolBuilder;
+    extraHTTPHeaders(arg0: java.util.Map<string, string>): BrowserProtocolBuilder;
+    failOnApiCallErrors(arg0: boolean): BrowserProtocolBuilder;
+    firefox(): BrowserProtocolBuilder;
+    geolocation(arg0: double, arg1: double): BrowserProtocolBuilder;
+    geolocation(arg0: double, arg1: double, arg2: double): BrowserProtocolBuilder;
+    headless(arg0: boolean): BrowserProtocolBuilder;
+    httpCredentials(arg0: string, arg1: string): BrowserProtocolBuilder;
+    ignoreApiCallErrors(arg0: string, ...arg1: string[]): BrowserProtocolBuilder;
+    ignoreApiCallErrors(arg0: string, arg1: int, ...arg2: int[]): BrowserProtocolBuilder;
+    ignoreHTTPSErrors(): BrowserProtocolBuilder;
+    installBrowsers(arg0: boolean): BrowserProtocolBuilder;
+    javaScriptEnabled(arg0: boolean): BrowserProtocolBuilder;
+    launchTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
+    launchTimeout(arg0: long): BrowserProtocolBuilder;
+    locale(arg0: string): BrowserProtocolBuilder;
+    maxBrowsers(arg0: int): BrowserProtocolBuilder;
+    maxContextsPerBrowser(arg0: int): BrowserProtocolBuilder;
+    noViewport(): BrowserProtocolBuilder;
+    oomScoreAdj(arg0: int): BrowserProtocolBuilder;
+    permissions(...arg0: string[]): BrowserProtocolBuilder;
+    protocol(): any; /*io.gatling.core.protocol.Protocol*/
+    screenshotsDirectory(arg0: string): BrowserProtocolBuilder;
+    screenshotsOnKo(arg0: boolean): BrowserProtocolBuilder;
+    stepMetrics(arg0: boolean): BrowserProtocolBuilder;
+    testIdAttribute(arg0: string): BrowserProtocolBuilder;
+    timezoneId(arg0: string): BrowserProtocolBuilder;
+    toString(): string;
+    userAgent(arg0: string): BrowserProtocolBuilder;
+    v8OptimizeForSize(arg0: boolean): BrowserProtocolBuilder;
+    viewportSize(arg0: int, arg1: int): BrowserProtocolBuilder;
+    webVitals(arg0: boolean): BrowserProtocolBuilder;
+    webkit(): BrowserProtocolBuilder;
+  } // end BrowserProtocolBuilder
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class BrowserStep /* extends java.lang.Object*/ {
+    asScala(): any; /*io.gatling.browser.dsl.BrowserStep*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end BrowserStep
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Dialog /* extends java.lang.Object*/ {
+    accept(): void;
+    accept(arg0: Func<io.gatling.javaapi.core.Session, string>): void;
+    accept(arg0: string): void;
+    defaultValue(): string;
+    dismiss(): void;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    message(): string;
+    toString(): string;
+    type(): string;
+  } // end Dialog
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class ExtractStep /* extends BrowserStep*/ {
+    asScala(): any; /*io.gatling.browser.dsl.BrowserStep*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    saveAs(arg0: string): ExtractStep;
+    toString(): string;
+  } // end ExtractStep
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class FilePayload /* extends java.lang.Object*/ {
+    readonly buffer: bytearray;
+    readonly mimeType: string;
+    readonly name: string;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end FilePayload
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class FrameLocator /* extends java.lang.Object*/ {
+    asScala(): any; /*io.gatling.browser.locator.FrameLocator*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    getByAltText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByAltText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByAltText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: string): Locator;
+    getByAltText(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByAltTextOptions*/): Locator;
+    getByLabel(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByLabel(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByLabel(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: string): Locator;
+    getByLabel(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByLabelOptions*/): Locator;
+    getByPlaceholder(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByPlaceholder(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByPlaceholder(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: string): Locator;
+    getByPlaceholder(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByPlaceholderOptions*/
+    ): Locator;
+    getByRole(arg0: any /*io.gatling.javaapi.browser.AriaRole*/): Locator;
+    getByRole(
+      arg0: any /*io.gatling.javaapi.browser.AriaRole*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByRoleOptions*/
+    ): Locator;
+    getByTestId(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTestId(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTestId(arg0: string): Locator;
+    getByText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: string): Locator;
+    getByText(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTextOptions*/): Locator;
+    getByTitle(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTitle(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTitle(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: string): Locator;
+    getByTitle(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTitleOptions*/): Locator;
+    locator(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    locator(arg0: Locator): Locator;
+    locator(arg0: string): Locator;
+    owner(): Locator;
+    toString(): string;
+  } // end FrameLocator
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Locator /* extends java.lang.Object*/ {
+    and(arg0: Locator): Locator;
+    asScala(): any; /*io.gatling.browser.locator.Locator*/
+    check(): BrowserAction;
+    check(arg0: any /*io.gatling.javaapi.browser.Locator$CheckOptions*/): BrowserAction;
+    clear(): BrowserAction;
+    clear(arg0: any /*io.gatling.javaapi.browser.Locator$ClearOptions*/): BrowserAction;
+    click(): BrowserAction;
+    click(arg0: any /*io.gatling.javaapi.browser.Locator$ClickOptions*/): BrowserAction;
+    contentFrame(): FrameLocator;
+    count(): ExtractStep;
+    dblclick(): BrowserAction;
+    dblclick(arg0: any /*io.gatling.javaapi.browser.Locator$DblclickOptions*/): BrowserAction;
+    dispatchEvent(arg0: string): BrowserAction;
+    dispatchEvent(arg0: string, arg1: any /*java.lang.Object*/): BrowserAction;
+    dispatchEvent(
+      arg0: string,
+      arg1: any /*java.lang.Object*/,
+      arg2: any /*io.gatling.javaapi.browser.Locator$DispatchEventOptions*/
+    ): BrowserAction;
+    dragTo(arg0: Locator): BrowserAction;
+    dragTo(arg0: Locator, arg1: any /*io.gatling.javaapi.browser.Locator$DragToOptions*/): BrowserAction;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    fill(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserAction;
+    fill(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$FillOptions*/
+    ): BrowserAction;
+    fill(arg0: string): BrowserAction;
+    fill(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$FillOptions*/): BrowserAction;
+    filter(arg0: any /*io.gatling.javaapi.browser.Locator$FilterOptions*/): Locator;
+    first(): Locator;
+    focus(): BrowserAction;
+    focus(arg0: any /*io.gatling.javaapi.browser.Locator$FocusOptions*/): BrowserAction;
+    getAttribute(arg0: Func<io.gatling.javaapi.core.Session, string>): ExtractStep;
+    getAttribute(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetAttributeOptions*/
+    ): ExtractStep;
+    getAttribute(arg0: string): ExtractStep;
+    getAttribute(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetAttributeOptions*/): ExtractStep;
+    getByAltText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByAltText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByAltText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: string): Locator;
+    getByAltText(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetByAltTextOptions*/): Locator;
+    getByLabel(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByLabel(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByLabel(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: string): Locator;
+    getByLabel(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetByLabelOptions*/): Locator;
+    getByPlaceholder(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByPlaceholder(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByPlaceholder(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: string): Locator;
+    getByPlaceholder(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetByPlaceholderOptions*/): Locator;
+    getByRole(arg0: any /*io.gatling.javaapi.browser.AriaRole*/): Locator;
+    getByRole(
+      arg0: any /*io.gatling.javaapi.browser.AriaRole*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByRoleOptions*/
+    ): Locator;
+    getByTestId(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTestId(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTestId(arg0: string): Locator;
+    getByText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: string): Locator;
+    getByText(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetByTextOptions*/): Locator;
+    getByTitle(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTitle(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTitle(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: string): Locator;
+    getByTitle(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$GetByTitleOptions*/): Locator;
+    hover(): BrowserAction;
+    hover(arg0: any /*io.gatling.javaapi.browser.Locator$HoverOptions*/): BrowserAction;
+    innerText(): ExtractStep;
+    innerText(arg0: any /*io.gatling.javaapi.browser.Locator$InnerTextOptions*/): ExtractStep;
+    inputValue(): ExtractStep;
+    inputValue(arg0: any /*io.gatling.javaapi.browser.Locator$InputValueOptions*/): ExtractStep;
+    last(): Locator;
+    locator(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    locator(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$LocatorOptions*/
+    ): Locator;
+    locator(arg0: Locator): Locator;
+    locator(arg0: Locator, arg1: any /*io.gatling.javaapi.browser.Locator$LocatorOptions*/): Locator;
+    locator(arg0: string): Locator;
+    locator(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$LocatorOptions*/): Locator;
+    nth(arg0: int): Locator;
+    or(arg0: Locator): Locator;
+    press(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserAction;
+    press(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$PressOptions*/
+    ): BrowserAction;
+    press(arg0: string): BrowserAction;
+    press(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$PressOptions*/): BrowserAction;
+    pressSequentially(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserAction;
+    pressSequentially(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$PressSequentiallyOptions*/
+    ): BrowserAction;
+    pressSequentially(arg0: string): BrowserAction;
+    pressSequentially(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.Locator$PressSequentiallyOptions*/
+    ): BrowserAction;
+    scrollIntoViewIfNeeded(): BrowserAction;
+    scrollIntoViewIfNeeded(
+      arg0: any /*io.gatling.javaapi.browser.Locator$ScrollIntoViewIfNeededOptions*/
+    ): BrowserAction;
+    selectOption(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserAction;
+    selectOption(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$SelectOptionOptions*/
+    ): BrowserAction;
+    selectOption(arg0: SelectOption): BrowserAction;
+    selectOption(
+      arg0: SelectOption,
+      arg1: any /*io.gatling.javaapi.browser.Locator$SelectOptionOptions*/
+    ): BrowserAction;
+    selectOption(arg0: SelectOption[]): BrowserAction;
+    selectOption(
+      arg0: SelectOption[],
+      arg1: any /*io.gatling.javaapi.browser.Locator$SelectOptionOptions*/
+    ): BrowserAction;
+    selectOption(arg0: string): BrowserAction;
+    selectOption(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$SelectOptionOptions*/): BrowserAction;
+    selectOption(arg0: string[]): BrowserAction;
+    selectOption(arg0: string[], arg1: any /*io.gatling.javaapi.browser.Locator$SelectOptionOptions*/): BrowserAction;
+    setChecked(arg0: boolean): BrowserAction;
+    setChecked(arg0: boolean, arg1: any /*io.gatling.javaapi.browser.Locator$SetCheckedOptions*/): BrowserAction;
+    setInputFiles(arg0: FilePayload): BrowserAction;
+    setInputFiles(
+      arg0: FilePayload,
+      arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/
+    ): BrowserAction;
+    setInputFiles(arg0: FilePayload[]): BrowserAction;
+    setInputFiles(
+      arg0: FilePayload[],
+      arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/
+    ): BrowserAction;
+    setInputFiles(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserAction;
+    setInputFiles(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/
+    ): BrowserAction;
+    setInputFiles(arg0: any /*java.nio.file.Path*/): BrowserAction;
+    setInputFiles(
+      arg0: any /*java.nio.file.Path*/,
+      arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/
+    ): BrowserAction;
+    setInputFiles(arg0: any /*java.nio.file.Path*/[]): BrowserAction;
+    setInputFiles(
+      arg0: any /*java.nio.file.Path*/[],
+      arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/
+    ): BrowserAction;
+    setInputFiles(arg0: string): BrowserAction;
+    setInputFiles(arg0: string, arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/): BrowserAction;
+    setInputFiles(arg0: string[]): BrowserAction;
+    setInputFiles(arg0: string[], arg1: any /*io.gatling.javaapi.browser.Locator$SetInputFilesOptions*/): BrowserAction;
+    textContent(): ExtractStep;
+    textContent(arg0: any /*io.gatling.javaapi.browser.Locator$TextContentOptions*/): ExtractStep;
+    toString(): string;
+    uncheck(): BrowserAction;
+    uncheck(arg0: any /*io.gatling.javaapi.browser.Locator$UncheckOptions*/): BrowserAction;
+    waitFor(): BrowserAction;
+    waitFor(arg0: any /*io.gatling.javaapi.browser.Locator$WaitForOptions*/): BrowserAction;
+  } // end Locator
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class LocatorAssertions /* extends java.lang.Object*/ {
+    containsClass(arg0: java.util.List<string>): BrowserStep;
+    containsClass(
+      arg0: java.util.List<string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsClassOptions*/
+    ): BrowserStep;
+    containsClass(arg0: string): BrowserStep;
+    containsClass(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsClassOptions*/
+    ): BrowserStep;
+    containsText(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    containsText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsTextOptions*/
+    ): BrowserStep;
+    containsText(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    containsText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsTextOptions*/
+    ): BrowserStep;
+    containsText(arg0: any /*java.util.regex.Pattern*/[]): BrowserStep;
+    containsText(
+      arg0: any /*java.util.regex.Pattern*/[],
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsTextOptions*/
+    ): BrowserStep;
+    containsText(arg0: string): BrowserStep;
+    containsText(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsTextOptions*/
+    ): BrowserStep;
+    containsText(arg0: string[]): BrowserStep;
+    containsText(
+      arg0: string[],
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$ContainsTextOptions*/
+    ): BrowserStep;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    hasAccessibleDescription(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasAccessibleDescription(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleDescriptionOptions*/
+    ): BrowserStep;
+    hasAccessibleDescription(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasAccessibleDescription(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleDescriptionOptions*/
+    ): BrowserStep;
+    hasAccessibleDescription(arg0: string): BrowserStep;
+    hasAccessibleDescription(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleDescriptionOptions*/
+    ): BrowserStep;
+    hasAccessibleErrorMessage(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasAccessibleErrorMessage(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleErrorMessageOptions*/
+    ): BrowserStep;
+    hasAccessibleErrorMessage(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasAccessibleErrorMessage(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleErrorMessageOptions*/
+    ): BrowserStep;
+    hasAccessibleErrorMessage(arg0: string): BrowserStep;
+    hasAccessibleErrorMessage(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleErrorMessageOptions*/
+    ): BrowserStep;
+    hasAccessibleName(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasAccessibleName(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleNameOptions*/
+    ): BrowserStep;
+    hasAccessibleName(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasAccessibleName(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleNameOptions*/
+    ): BrowserStep;
+    hasAccessibleName(arg0: string): BrowserStep;
+    hasAccessibleName(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAccessibleNameOptions*/
+    ): BrowserStep;
+    hasAttribute(arg0: string, arg1: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasAttribute(
+      arg0: string,
+      arg1: Func<io.gatling.javaapi.core.Session, string>,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAttributeOptions*/
+    ): BrowserStep;
+    hasAttribute(arg0: string, arg1: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasAttribute(
+      arg0: string,
+      arg1: any /*java.util.regex.Pattern*/,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAttributeOptions*/
+    ): BrowserStep;
+    hasAttribute(arg0: string, arg1: string): BrowserStep;
+    hasAttribute(
+      arg0: string,
+      arg1: string,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasAttributeOptions*/
+    ): BrowserStep;
+    hasCSS(arg0: string, arg1: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasCSS(
+      arg0: string,
+      arg1: Func<io.gatling.javaapi.core.Session, string>,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasCSSOptions*/
+    ): BrowserStep;
+    hasCSS(arg0: string, arg1: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasCSS(
+      arg0: string,
+      arg1: any /*java.util.regex.Pattern*/,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasCSSOptions*/
+    ): BrowserStep;
+    hasCSS(arg0: string, arg1: string): BrowserStep;
+    hasCSS(
+      arg0: string,
+      arg1: string,
+      arg2: any /*io.gatling.javaapi.browser.LocatorAssertions$HasCSSOptions*/
+    ): BrowserStep;
+    hasClass(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasClass(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasClassOptions*/
+    ): BrowserStep;
+    hasClass(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasClass(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasClassOptions*/
+    ): BrowserStep;
+    hasClass(arg0: any /*java.util.regex.Pattern*/[]): BrowserStep;
+    hasClass(
+      arg0: any /*java.util.regex.Pattern*/[],
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasClassOptions*/
+    ): BrowserStep;
+    hasClass(arg0: string): BrowserStep;
+    hasClass(arg0: string, arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasClassOptions*/): BrowserStep;
+    hasClass(arg0: string[]): BrowserStep;
+    hasClass(arg0: string[], arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasClassOptions*/): BrowserStep;
+    hasCount(arg0: int): BrowserStep;
+    hasCount(arg0: int, arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasCountOptions*/): BrowserStep;
+    hasId(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasId(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasIdOptions*/
+    ): BrowserStep;
+    hasId(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasId(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasIdOptions*/
+    ): BrowserStep;
+    hasId(arg0: string): BrowserStep;
+    hasId(arg0: string, arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasIdOptions*/): BrowserStep;
+    hasRole(arg0: any /*io.gatling.javaapi.browser.AriaRole*/): BrowserStep;
+    hasRole(
+      arg0: any /*io.gatling.javaapi.browser.AriaRole*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasRoleOptions*/
+    ): BrowserStep;
+    hasText(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasTextOptions*/
+    ): BrowserStep;
+    hasText(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasTextOptions*/
+    ): BrowserStep;
+    hasText(arg0: any /*java.util.regex.Pattern*/[]): BrowserStep;
+    hasText(
+      arg0: any /*java.util.regex.Pattern*/[],
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasTextOptions*/
+    ): BrowserStep;
+    hasText(arg0: string): BrowserStep;
+    hasText(arg0: string, arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasTextOptions*/): BrowserStep;
+    hasText(arg0: string[]): BrowserStep;
+    hasText(arg0: string[], arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasTextOptions*/): BrowserStep;
+    hasValue(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasValue(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasValueOptions*/
+    ): BrowserStep;
+    hasValue(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasValue(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasValueOptions*/
+    ): BrowserStep;
+    hasValue(arg0: string): BrowserStep;
+    hasValue(arg0: string, arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasValueOptions*/): BrowserStep;
+    hasValues(arg0: any /*java.util.regex.Pattern*/[]): BrowserStep;
+    hasValues(
+      arg0: any /*java.util.regex.Pattern*/[],
+      arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasValuesOptions*/
+    ): BrowserStep;
+    hasValues(arg0: string[]): BrowserStep;
+    hasValues(arg0: string[], arg1: any /*io.gatling.javaapi.browser.LocatorAssertions$HasValuesOptions*/): BrowserStep;
+    isAttached(): BrowserStep;
+    isAttached(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsAttachedOptions*/): BrowserStep;
+    isChecked(): BrowserStep;
+    isChecked(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsCheckedOptions*/): BrowserStep;
+    isDisabled(): BrowserStep;
+    isDisabled(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsDisabledOptions*/): BrowserStep;
+    isEditable(): BrowserStep;
+    isEditable(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsEditableOptions*/): BrowserStep;
+    isEmpty(): BrowserStep;
+    isEmpty(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsEmptyOptions*/): BrowserStep;
+    isEnabled(): BrowserStep;
+    isEnabled(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsEnabledOptions*/): BrowserStep;
+    isFocused(): BrowserStep;
+    isFocused(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsFocusedOptions*/): BrowserStep;
+    isHidden(): BrowserStep;
+    isHidden(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsHiddenOptions*/): BrowserStep;
+    isInViewport(): BrowserStep;
+    isInViewport(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsInViewportOptions*/): BrowserStep;
+    isVisible(): BrowserStep;
+    isVisible(arg0: any /*io.gatling.javaapi.browser.LocatorAssertions$IsVisibleOptions*/): BrowserStep;
+    not(): LocatorAssertions;
+    toString(): string;
+  } // end LocatorAssertions
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class NavigateStep /* extends BrowserAction*/ {
+    asScala(): any; /*io.gatling.browser.dsl.BrowserAction*/
+    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): NavigateStep;
+    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): NavigateStep;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end NavigateStep
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Page /* extends java.lang.Object*/ {
+    asScala(): any; /*io.gatling.browser.dsl.Page*/
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    evaluate(arg0: Func<io.gatling.javaapi.core.Session, string>): ExtractStep;
+    evaluate(arg0: string): ExtractStep;
+    evaluate(arg0: string, arg1: Func<io.gatling.javaapi.core.Session, any /*java.lang.Object*/>): ExtractStep;
+    evaluate(arg0: string, arg1: any /*java.lang.Object*/): ExtractStep;
+    frameLocator(arg0: Func<io.gatling.javaapi.core.Session, string>): FrameLocator;
+    frameLocator(arg0: string): FrameLocator;
+    getByAltText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByAltText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByAltText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByAltTextOptions*/
+    ): Locator;
+    getByAltText(arg0: string): Locator;
+    getByAltText(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$GetByAltTextOptions*/): Locator;
+    getByLabel(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByLabel(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByLabel(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByLabelOptions*/
+    ): Locator;
+    getByLabel(arg0: string): Locator;
+    getByLabel(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$GetByLabelOptions*/): Locator;
+    getByPlaceholder(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByPlaceholder(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByPlaceholder(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByPlaceholderOptions*/
+    ): Locator;
+    getByPlaceholder(arg0: string): Locator;
+    getByPlaceholder(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$GetByPlaceholderOptions*/): Locator;
+    getByRole(arg0: any /*io.gatling.javaapi.browser.AriaRole*/): Locator;
+    getByRole(
+      arg0: any /*io.gatling.javaapi.browser.AriaRole*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByRoleOptions*/
+    ): Locator;
+    getByTestId(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTestId(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTestId(arg0: string): Locator;
+    getByText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByText(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByText(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByTextOptions*/
+    ): Locator;
+    getByText(arg0: string): Locator;
+    getByText(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$GetByTextOptions*/): Locator;
+    getByTitle(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    getByTitle(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: any /*java.util.regex.Pattern*/): Locator;
+    getByTitle(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$GetByTitleOptions*/
+    ): Locator;
+    getByTitle(arg0: string): Locator;
+    getByTitle(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$GetByTitleOptions*/): Locator;
+    goBack(): NavigateStep;
+    goBack(arg0: any /*io.gatling.javaapi.browser.Page$GoBackOptions*/): NavigateStep;
+    goForward(): NavigateStep;
+    goForward(arg0: any /*io.gatling.javaapi.browser.Page$GoForwardOptions*/): NavigateStep;
+    locator(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    locator(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$LocatorOptions*/
+    ): Locator;
+    locator(arg0: string): Locator;
+    locator(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$LocatorOptions*/): Locator;
+    navigate(arg0: Func<io.gatling.javaapi.core.Session, string>): NavigateStep;
+    navigate(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.Page$NavigateOptions*/
+    ): NavigateStep;
+    navigate(arg0: string): NavigateStep;
+    navigate(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$NavigateOptions*/): NavigateStep;
+    onDialog(arg0: Consumer<Dialog>): BrowserStep;
+    onceDialog(arg0: Consumer<Dialog>): BrowserStep;
+    reload(): NavigateStep;
+    reload(arg0: any /*io.gatling.javaapi.browser.Page$ReloadOptions*/): NavigateStep;
+    toString(): string;
+    waitForDownload(arg0: BrowserAction, ...arg1: BrowserAction[]): BrowserAction;
+    waitForDownload(
+      arg0: any /*io.gatling.javaapi.browser.Page$WaitForDownloadOptions*/,
+      arg1: BrowserAction,
+      ...arg2: BrowserAction[]
+    ): BrowserAction;
+    waitForFunction(arg0: string): BrowserAction;
+    waitForFunction(arg0: string, arg1: any /*java.lang.Object*/): BrowserAction;
+    waitForFunction(
+      arg0: string,
+      arg1: any /*java.lang.Object*/,
+      arg2: any /*io.gatling.javaapi.browser.Page$WaitForFunctionOptions*/
+    ): BrowserAction;
+    waitForLoadState(): BrowserAction;
+    waitForLoadState(arg0: any /*io.gatling.javaapi.browser.LoadState*/): BrowserAction;
+    waitForLoadState(
+      arg0: any /*io.gatling.javaapi.browser.LoadState*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$WaitForLoadStateOptions*/
+    ): BrowserAction;
+    waitForPopup(arg0: BrowserAction, ...arg1: BrowserAction[]): BrowserAction;
+    waitForPopup(
+      arg0: any /*io.gatling.javaapi.browser.Page$WaitForPopupOptions*/,
+      arg1: BrowserAction,
+      ...arg2: BrowserAction[]
+    ): BrowserAction;
+    waitForResponse(arg0: Predicate<Response>, arg1: BrowserAction, ...arg2: BrowserAction[]): ResponseWaitStep;
+    waitForResponse(
+      arg0: Predicate<Response>,
+      arg1: any /*io.gatling.javaapi.browser.Page$WaitForResponseOptions*/,
+      arg2: BrowserAction,
+      ...arg3: BrowserAction[]
+    ): ResponseWaitStep;
+    waitForResponse(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: BrowserAction,
+      ...arg2: BrowserAction[]
+    ): ResponseWaitStep;
+    waitForResponse(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$WaitForResponseOptions*/,
+      arg2: BrowserAction,
+      ...arg3: BrowserAction[]
+    ): ResponseWaitStep;
+    waitForResponse(arg0: string, arg1: BrowserAction, ...arg2: BrowserAction[]): ResponseWaitStep;
+    waitForResponse(
+      arg0: string,
+      arg1: any /*io.gatling.javaapi.browser.Page$WaitForResponseOptions*/,
+      arg2: BrowserAction,
+      ...arg3: BrowserAction[]
+    ): ResponseWaitStep;
+    waitForURL(arg0: Predicate<string>): BrowserAction;
+    waitForURL(arg0: Predicate<string>, arg1: any /*io.gatling.javaapi.browser.Page$WaitForURLOptions*/): BrowserAction;
+    waitForURL(arg0: any /*java.util.regex.Pattern*/): BrowserAction;
+    waitForURL(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.Page$WaitForURLOptions*/
+    ): BrowserAction;
+    waitForURL(arg0: string): BrowserAction;
+    waitForURL(arg0: string, arg1: any /*io.gatling.javaapi.browser.Page$WaitForURLOptions*/): BrowserAction;
+  } // end Page
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class PageAssertions /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    hasTitle(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasTitle(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasTitleOptions*/
+    ): BrowserStep;
+    hasTitle(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasTitle(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasTitleOptions*/
+    ): BrowserStep;
+    hasTitle(arg0: string): BrowserStep;
+    hasTitle(arg0: string, arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasTitleOptions*/): BrowserStep;
+    hasURL(arg0: Func<io.gatling.javaapi.core.Session, string>): BrowserStep;
+    hasURL(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasURLOptions*/
+    ): BrowserStep;
+    hasURL(arg0: any /*java.util.regex.Pattern*/): BrowserStep;
+    hasURL(
+      arg0: any /*java.util.regex.Pattern*/,
+      arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasURLOptions*/
+    ): BrowserStep;
+    hasURL(arg0: string): BrowserStep;
+    hasURL(arg0: string, arg1: any /*io.gatling.javaapi.browser.PageAssertions$HasURLOptions*/): BrowserStep;
+    not(): PageAssertions;
+    toString(): string;
+  } // end PageAssertions
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Position /* extends java.lang.Object*/ {
+    x: double;
+    y: double;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end Position
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Request /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    headerValue(arg0: string): string;
+    headers(): java.util.Map<string, string>;
+    method(): string;
+    postData(): string;
+    resourceType(): string;
+    toString(): string;
+    url(): string;
+  } // end Request
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class Response /* extends java.lang.Object*/ {
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    headerValue(arg0: string): string;
+    headers(): java.util.Map<string, string>;
+    ok(): boolean;
+    request(): Request;
+    status(): int;
+    statusText(): string;
+    toString(): string;
+    url(): string;
+  } // end Response
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class ResponseWaitStep /* extends BrowserAction*/ {
+    asScala(): any; /*io.gatling.browser.dsl.BrowserAction*/
+    check(...arg0: io.gatling.javaapi.core.CheckBuilder[]): ResponseWaitStep;
+    check(arg0: java.util.List<io.gatling.javaapi.core.CheckBuilder>): ResponseWaitStep;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    toString(): string;
+  } // end ResponseWaitStep
+} // end namespace io.gatling.javaapi.browser
+declare namespace io.gatling.javaapi.browser {
+  class SelectOption /* extends java.lang.Object*/ {
+    index: int | null;
+    label: string;
+    value: string;
+    equals(arg0: any /*java.lang.Object*/): boolean;
+    setIndex(arg0: int): SelectOption;
+    setLabel(arg0: string): SelectOption;
+    setValue(arg0: string): SelectOption;
+    toString(): string;
+  } // end SelectOption
+} // end namespace io.gatling.javaapi.browser
 declare namespace io.gatling.javaapi.core {
   class Assertion$WithPath /* extends java.lang.Object*/ {
     allRequests(): Assertion$WithPathAndCountMetric;
