@@ -13,20 +13,13 @@ import JvmBrowserProtocolBuilder = io.gatling.javaapi.browser.BrowserProtocolBui
  */
 export interface BrowserProtocolBuilder extends ProtocolBuilder {
   /**
-   * Run the browsers headless or not.
+   * Run the browsers headless or not. False shows the browsers, to watch a simulation locally. Ignored on Gatling
+   * Enterprise, whose load generators have no display.
    *
    * @param headless - true for headless
    * @returns a new BrowserProtocolBuilder instance
    */
   headless(headless: boolean): BrowserProtocolBuilder;
-
-  /**
-   * Define the browser channel.
-   *
-   * @param channel - e.g. "chromium-headless-shell", "chrome", "msedge"
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  channel(channel: string): BrowserProtocolBuilder;
 
   /**
    * Add browser command line switches, appended to the ones already set.
@@ -316,7 +309,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
   return {
     _underlying,
     headless: (headless: boolean) => wrap(_underlying.headless(headless)),
-    channel: (channel: string) => wrap(_underlying.channel(channel)),
     args: (...args: string[]) => wrap(_underlying.args(...args)),
     v8OptimizeForSize: (enabled: boolean) => wrap(_underlying.v8OptimizeForSize(enabled)),
     blockHosts: (...hosts: string[]) => wrap(_underlying.blockHosts(...hosts)),

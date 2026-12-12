@@ -15,7 +15,6 @@ const runSimulationMock = (_: Simulation): void => {};
 
 const browserProtocol = browser
   .headless(true)
-  .channel("chromium-headless-shell")
   .args("--disable-gpu", "--mute-audio")
   .v8OptimizeForSize(false)
   .blockHosts("*.google-analytics.com", "*.doubleclick.net")
