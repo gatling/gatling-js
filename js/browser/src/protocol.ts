@@ -228,15 +228,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   expectTimeout(timeout: Duration): BrowserProtocolBuilder;
 
   /**
-   * Collect what happens in the page during each step: requests and API calls, main-thread blocking, the slowest
-   * interaction, JavaScript errors and heap size. Default true. Only effective on Gatling Enterprise.
-   *
-   * @param enabled - true to enable
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  stepMetrics(enabled: boolean): BrowserProtocolBuilder;
-
-  /**
    * Fail a step when an API call the page makes in the background during it fails: a fetch or XMLHttpRequest call
    * answered with a 5xx or a 429, or without a response (network error, CORS). Only calls to the page's own site, and
    * to applicationHosts, count. Other 4xx statuses don't count, nor aborted calls, calls to blocked hosts, and calls a
@@ -339,7 +330,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     dismissDialogs: () => wrap(_underlying.dismissDialogs()),
     defaultTimeout: (timeout: Duration) => wrap(_underlying.defaultTimeout(toJvmDuration(timeout))),
     expectTimeout: (timeout: Duration) => wrap(_underlying.expectTimeout(toJvmDuration(timeout))),
-    stepMetrics: (enabled: boolean) => wrap(_underlying.stepMetrics(enabled)),
     failOnApiCallErrors: (enabled: boolean) => wrap(_underlying.failOnApiCallErrors(enabled)),
     // (String, String...) or (String, int, int...): GraalJS picks the overload from the arguments' types
     ignoreApiCallErrors: (urlGlob: string, ...rest: string[] | number[]) =>

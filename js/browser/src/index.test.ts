@@ -41,7 +41,6 @@ const browserProtocol = browser
   .dismissDialogs()
   .defaultTimeout(30)
   .expectTimeout({ amount: 5000, unit: "milliseconds" })
-  .stepMetrics(true)
   .failOnApiCallErrors(true)
   .ignoreApiCallErrors("**/api/analytics", "**/api/tracking")
   .ignoreApiCallErrors("**/api/recommendations", 503, 504)
