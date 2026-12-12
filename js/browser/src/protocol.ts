@@ -179,13 +179,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   colorScheme(colorScheme: ColorScheme): BrowserProtocolBuilder;
 
   /**
-   * Ignore HTTPS errors.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  ignoreHTTPSErrors(): BrowserProtocolBuilder;
-
-  /**
    * Add HTTP headers sent with every request, added to the ones already set.
    *
    * @param headers - the headers, by name
@@ -323,7 +316,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     permissions: (...permissions: string[]) => wrap(_underlying.permissions(...permissions)),
     httpCredentials: (username: string, password: string) => wrap(_underlying.httpCredentials(username, password)),
     colorScheme: (colorScheme: ColorScheme) => wrap(_underlying.colorScheme(toJvmEnum("ColorScheme", colorScheme))),
-    ignoreHTTPSErrors: () => wrap(_underlying.ignoreHTTPSErrors()),
     extraHTTPHeaders: (headers: Record<string, string>) =>
       wrap(_underlying.extraHTTPHeaders(asJava(headers) as java.util.Map<string, string>)),
     acceptDialogs: () => wrap(_underlying.acceptDialogs()),

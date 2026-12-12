@@ -35,7 +35,6 @@ const browserProtocol = browser
   .httpCredentials("user", "password")
   .colorScheme("dark")
   .colorScheme("no-preference")
-  .ignoreHTTPSErrors()
   .extraHTTPHeaders({ "X-Test": "true" })
   .acceptDialogs()
   .dismissDialogs()
