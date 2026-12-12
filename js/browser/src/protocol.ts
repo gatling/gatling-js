@@ -29,14 +29,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   channel(channel: string): BrowserProtocolBuilder;
 
   /**
-   * Use a browser executable instead of the bundled one.
-   *
-   * @param path - the executable path
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  executablePath(path: string): BrowserProtocolBuilder;
-
-  /**
    * Add browser command line switches, appended to the ones already set.
    *
    * @param args - the switches
@@ -53,14 +45,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
    * @returns a new BrowserProtocolBuilder instance
    */
   v8OptimizeForSize(enabled: boolean): BrowserProtocolBuilder;
-
-  /**
-   * Define the browser launch timeout.
-   *
-   * @param timeout - the timeout, a number of seconds or a duration
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  launchTimeout(timeout: Duration): BrowserProtocolBuilder;
 
   /**
    * Chromium only: hosts (patterns like *.doubleclick.net are supported) that fail DNS resolution, cheaper than
@@ -98,16 +82,7 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   maxBrowsers(max: number): BrowserProtocolBuilder;
 
   /**
-   * Linux only: cpu list as accepted by taskset -c (e.g. "2-7") for the driver and the browsers. Ignored with a
-   * warning elsewhere.
-   *
-   * @param cpuList - the cpu list
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  cpus(cpuList: string): BrowserProtocolBuilder;
-
-  /**
-   * Linux only, when cpus isn't set: split the CPUs in two exclusive sets, so that neither the browsers nor the JVM
+   * Linux only: split the CPUs in two exclusive sets, so that neither the browsers nor the JVM
    * can starve the other. Default true.
    *
    * @param enabled - whether to split
@@ -124,28 +99,12 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   browserUsersPerCpu(users: number): BrowserProtocolBuilder;
 
   /**
-   * Linux only: oom_score_adj of the browsers (default 1000 so the kernel kills browsers before the JVM).
-   *
-   * @param score - the score
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  oomScoreAdj(score: number): BrowserProtocolBuilder;
-
-  /**
    * Install the browsers if missing.
    *
    * @param install - true to install
    * @returns a new BrowserProtocolBuilder instance
    */
   installBrowsers(install: boolean): BrowserProtocolBuilder;
-
-  /**
-   * Override the browsers location (PLAYWRIGHT_BROWSERS_PATH).
-   *
-   * @param path - the path
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  browsersPath(path: string): BrowserProtocolBuilder;
 
   /**
    * Define the viewport size.
@@ -155,13 +114,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
    * @returns a new BrowserProtocolBuilder instance
    */
   viewportSize(width: number, height: number): BrowserProtocolBuilder;
-
-  /**
-   * Disable the fixed viewport.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  noViewport(): BrowserProtocolBuilder;
 
   /**
    * Define the user agent.
@@ -249,14 +201,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   extraHTTPHeaders(headers: Record<string, string>): BrowserProtocolBuilder;
 
   /**
-   * Enable or disable JavaScript.
-   *
-   * @param enabled - true to enable
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  javaScriptEnabled(enabled: boolean): BrowserProtocolBuilder;
-
-  /**
    * Accept the JavaScript dialogs (alert, confirm, prompt) that steps don't answer with page.on("dialog") or
    * page.once("dialog"): confirm returns true, prompt its default value. The default, unlike Playwright, which
    * dismisses them. beforeunload dialogs are always accepted, so navigations go on.
@@ -289,15 +233,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
    * @returns a new BrowserProtocolBuilder instance
    */
   expectTimeout(timeout: Duration): BrowserProtocolBuilder;
-
-  /**
-   * Collect Web Vitals (TTFB, FCP, LCP, CLS, INP) of each loaded page. Default true. Only effective on Gatling
-   * Enterprise: the public version never reports Web Vitals.
-   *
-   * @param enabled - true to enable
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  webVitals(enabled: boolean): BrowserProtocolBuilder;
 
   /**
    * Collect what happens in the page during each step: requests and API calls, main-thread blocking, the slowest
@@ -382,22 +317,16 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     _underlying,
     headless: (headless: boolean) => wrap(_underlying.headless(headless)),
     channel: (channel: string) => wrap(_underlying.channel(channel)),
-    executablePath: (path: string) => wrap(_underlying.executablePath(path)),
     args: (...args: string[]) => wrap(_underlying.args(...args)),
     v8OptimizeForSize: (enabled: boolean) => wrap(_underlying.v8OptimizeForSize(enabled)),
-    launchTimeout: (timeout: Duration) => wrap(_underlying.launchTimeout(toJvmDuration(timeout))),
     blockHosts: (...hosts: string[]) => wrap(_underlying.blockHosts(...hosts)),
     blockKnownThirdParties: () => wrap(_underlying.blockKnownThirdParties()),
     maxContextsPerBrowser: (max: number) => wrap(_underlying.maxContextsPerBrowser(max)),
     maxBrowsers: (max: number) => wrap(_underlying.maxBrowsers(max)),
-    cpus: (cpuList: string) => wrap(_underlying.cpus(cpuList)),
     autoCpuSplit: (enabled: boolean) => wrap(_underlying.autoCpuSplit(enabled)),
     browserUsersPerCpu: (users: number) => wrap(_underlying.browserUsersPerCpu(users)),
-    oomScoreAdj: (score: number) => wrap(_underlying.oomScoreAdj(score)),
     installBrowsers: (install: boolean) => wrap(_underlying.installBrowsers(install)),
-    browsersPath: (path: string) => wrap(_underlying.browsersPath(path)),
     viewportSize: (width: number, height: number) => wrap(_underlying.viewportSize(width, height)),
-    noViewport: () => wrap(_underlying.noViewport()),
     userAgent: (userAgent: string) => wrap(_underlying.userAgent(userAgent)),
     locale: (locale: string) => wrap(_underlying.locale(locale)),
     device: (name: string) => wrap(_underlying.device(name)),
@@ -414,12 +343,10 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     ignoreHTTPSErrors: () => wrap(_underlying.ignoreHTTPSErrors()),
     extraHTTPHeaders: (headers: Record<string, string>) =>
       wrap(_underlying.extraHTTPHeaders(asJava(headers) as java.util.Map<string, string>)),
-    javaScriptEnabled: (enabled: boolean) => wrap(_underlying.javaScriptEnabled(enabled)),
     acceptDialogs: () => wrap(_underlying.acceptDialogs()),
     dismissDialogs: () => wrap(_underlying.dismissDialogs()),
     defaultTimeout: (timeout: Duration) => wrap(_underlying.defaultTimeout(toJvmDuration(timeout))),
     expectTimeout: (timeout: Duration) => wrap(_underlying.expectTimeout(toJvmDuration(timeout))),
-    webVitals: (enabled: boolean) => wrap(_underlying.webVitals(enabled)),
     stepMetrics: (enabled: boolean) => wrap(_underlying.stepMetrics(enabled)),
     failOnApiCallErrors: (enabled: boolean) => wrap(_underlying.failOnApiCallErrors(enabled)),
     // (String, String...) or (String, int, int...): GraalJS picks the overload from the arguments' types
