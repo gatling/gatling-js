@@ -13,27 +13,6 @@ import JvmBrowserProtocolBuilder = io.gatling.javaapi.browser.BrowserProtocolBui
  */
 export interface BrowserProtocolBuilder extends ProtocolBuilder {
   /**
-   * Use Chromium (default).
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  chromium(): BrowserProtocolBuilder;
-
-  /**
-   * Use Firefox.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  firefox(): BrowserProtocolBuilder;
-
-  /**
-   * Use WebKit.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  webkit(): BrowserProtocolBuilder;
-
-  /**
    * Run the browsers headless or not.
    *
    * @param headless - true for headless
@@ -401,9 +380,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
   const wrap = wrapBrowserProtocolBuilder;
   return {
     _underlying,
-    chromium: () => wrap(_underlying.chromium()),
-    firefox: () => wrap(_underlying.firefox()),
-    webkit: () => wrap(_underlying.webkit()),
     headless: (headless: boolean) => wrap(_underlying.headless(headless)),
     channel: (channel: string) => wrap(_underlying.channel(channel)),
     executablePath: (path: string) => wrap(_underlying.executablePath(path)),

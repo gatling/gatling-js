@@ -14,7 +14,6 @@ import {
 const runSimulationMock = (_: Simulation): void => {};
 
 const browserProtocol = browser
-  .chromium()
   .headless(true)
   .channel("chromium-headless-shell")
   .args("--disable-gpu", "--mute-audio")
@@ -59,9 +58,6 @@ const browserProtocol = browser
   .screenshotsOnKo(true)
   .screenshotsDirectory("target/screenshots")
   .testIdAttribute("data-test");
-
-const firefox = browser.firefox();
-const webkit = browser.webkit().executablePath("/usr/bin/webkit");
 
 // Playwright code reads, and mostly pastes, as is: what's Gatling's is browser("name").on(...) around it
 const shop = scenario("Shop").exec(
@@ -312,5 +308,5 @@ const shop = scenario("Shop").exec(
 );
 
 runSimulationMock((setUp) => {
-  setUp(shop.injectClosed(constantConcurrentUsers(10).during(600))).protocols(browserProtocol, firefox, webkit);
+  setUp(shop.injectClosed(constantConcurrentUsers(10).during(600))).protocols(browserProtocol);
 });
