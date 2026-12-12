@@ -7,6 +7,7 @@ import StreamZip from "node-stream-zip";
 import { constants as zConstants } from "zlib";
 
 import { versions } from "./dependencies";
+import { readJvmDependenciesConfiguration } from "./dependencies/jvmDependencies";
 import { RunJavaProcessOptions, runJavaProcess } from "./java";
 import { logger } from "./log";
 import { proxyConfiguration } from "./proxy";
@@ -144,8 +145,9 @@ const generateManifest = (options: EnterprisePackageOptions) => {
     `Gatling-Simulations: ${simulationNames.join(",")}`,
     `Java-Version: ${versions.java.compilerRelease}`
   ];
-  if (options.postman !== undefined) {
-    lines.push("Gatling-Extra-Protocols: postman");
+  const extraProtocols = gatlingExtraProtocols(options.postman !== undefined);
+  if (extraProtocols.length > 0) {
+    lines.push(`Gatling-Extra-Protocols: ${extraProtocols.join(",")}`);
   }
   const pkg = getPackageNameAndVersion();
   lines.push(`Implementation-Title: ${pkg.name}`);
@@ -184,6 +186,35 @@ const generateManifest = (options: EnterprisePackageOptions) => {
   }
 
   return manifest;
+};
+
+// Same values as the Maven, Gradle and sbt plugins (gatling-enterprise-plugin-commons' EnterprisePackager), detected
+// from the @gatling.io/<protocol> npm dependencies and the io.gatling:gatling-<protocol>[-java] JVM dependencies
+// declared in package.json, plus postman, which is specific to JavaScript
+const gatlingExtraProtocolsPackages = ["browser", "extra", "graphql", "grpc", "jdbc", "kafka", "mqtt"];
+
+const gatlingExtraProtocols = (postman: boolean): string[] => {
+  const protocols = new Set<string>();
+  if (postman) {
+    protocols.add("postman");
+  }
+  if (fs.existsSync("package.json")) {
+    const pkg = JSON.parse(fs.readFileSync("package.json", "utf-8"));
+    for (const protocol of gatlingExtraProtocolsPackages) {
+      const packageName = `@gatling.io/${protocol}`;
+      if (pkg.dependencies?.[packageName] !== undefined || pkg.devDependencies?.[packageName] !== undefined) {
+        protocols.add(protocol);
+      }
+    }
+  }
+  for (const artifact of readJvmDependenciesConfiguration().artifacts) {
+    const [groupId, artifactId] = artifact.split(":");
+    const protocol = groupId === "io.gatling" ? /^gatling-(.+?)(-java)?$/.exec(artifactId)?.[1] : undefined;
+    if (protocol !== undefined && gatlingExtraProtocolsPackages.includes(protocol)) {
+      protocols.add(protocol);
+    }
+  }
+  return [...protocols].sort();
 };
 
 const getPackageNameAndVersion = (): { name: string; version?: string } => {
