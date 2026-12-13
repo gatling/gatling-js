@@ -41,7 +41,9 @@ recorder writes the recording, `recordings/Shop.recording.json`, to commit with 
 `src/ShopChains.ts` (a chain per page) and `src/ShopSimulation.gatling.ts` (or `.js` in a JavaScript project), and
 replays the steps headless once to validate them. The generated code is yours: recording again never overwrites a file
 you edited. Give the recorder's other options after `--`, for example `-- --list-steps` and `-- --from 3` to re-record
-an existing recording from a step, or `-- --repair` to repair its broken locators.
+an existing recording from a step, or `-- --repair` to repair its broken locators. If your application uses another
+test id attribute than `data-testid`, give it with `-- --test-id-attribute data-cy`: the recording gets `getByTestId`
+locators on it, and the generated simulation `browser.testIdAttribute("data-cy")`.
 
 Playwright downloads its Chromium on first use. When your network blocks its download servers, use the Chrome or Edge of
 your computer: `-- --channel chrome` (or `msedge`) for the recorder. The generated simulation gets
