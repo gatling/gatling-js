@@ -294,58 +294,41 @@ declare namespace io.gatling.javaapi.browser {
 } // end namespace io.gatling.javaapi.browser
 declare namespace io.gatling.javaapi.browser {
   class BrowserProtocolBuilder /* extends java.lang.Object implements io.gatling.javaapi.core.ProtocolBuilder*/ {
-    acceptDialogs(): BrowserProtocolBuilder;
     applicationHosts(arg0: string, ...arg1: string[]): BrowserProtocolBuilder;
     args(...arg0: string[]): BrowserProtocolBuilder;
     autoCpuSplit(arg0: boolean): BrowserProtocolBuilder;
     blockHosts(...arg0: string[]): BrowserProtocolBuilder;
     blockKnownThirdParties(): BrowserProtocolBuilder;
     browserUsersPerCpu(arg0: double): BrowserProtocolBuilder;
-    browsersPath(arg0: string): BrowserProtocolBuilder;
     channel(arg0: string): BrowserProtocolBuilder;
-    chromium(): BrowserProtocolBuilder;
     colorScheme(arg0: any /*io.gatling.javaapi.browser.ColorScheme*/): BrowserProtocolBuilder;
-    cpus(arg0: string): BrowserProtocolBuilder;
     defaultTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
     defaultTimeout(arg0: long): BrowserProtocolBuilder;
     device(arg0: string): BrowserProtocolBuilder;
-    dismissDialogs(): BrowserProtocolBuilder;
     equals(arg0: any /*java.lang.Object*/): boolean;
-    executablePath(arg0: string): BrowserProtocolBuilder;
     expectTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
     expectTimeout(arg0: long): BrowserProtocolBuilder;
     extraHTTPHeaders(arg0: java.util.Map<string, string>): BrowserProtocolBuilder;
     failOnApiCallErrors(arg0: boolean): BrowserProtocolBuilder;
-    firefox(): BrowserProtocolBuilder;
     geolocation(arg0: double, arg1: double): BrowserProtocolBuilder;
     geolocation(arg0: double, arg1: double, arg2: double): BrowserProtocolBuilder;
     headless(arg0: boolean): BrowserProtocolBuilder;
     httpCredentials(arg0: string, arg1: string): BrowserProtocolBuilder;
     ignoreApiCallErrors(arg0: string, ...arg1: string[]): BrowserProtocolBuilder;
     ignoreApiCallErrors(arg0: string, arg1: int, ...arg2: int[]): BrowserProtocolBuilder;
-    ignoreHTTPSErrors(): BrowserProtocolBuilder;
-    installBrowsers(arg0: boolean): BrowserProtocolBuilder;
-    javaScriptEnabled(arg0: boolean): BrowserProtocolBuilder;
-    launchTimeout(arg0: java.time.Duration): BrowserProtocolBuilder;
-    launchTimeout(arg0: long): BrowserProtocolBuilder;
     locale(arg0: string): BrowserProtocolBuilder;
     maxBrowsers(arg0: int): BrowserProtocolBuilder;
     maxContextsPerBrowser(arg0: int): BrowserProtocolBuilder;
-    noViewport(): BrowserProtocolBuilder;
-    oomScoreAdj(arg0: int): BrowserProtocolBuilder;
     permissions(...arg0: string[]): BrowserProtocolBuilder;
     protocol(): any; /*io.gatling.core.protocol.Protocol*/
     screenshotsDirectory(arg0: string): BrowserProtocolBuilder;
     screenshotsOnKo(arg0: boolean): BrowserProtocolBuilder;
-    stepMetrics(arg0: boolean): BrowserProtocolBuilder;
     testIdAttribute(arg0: string): BrowserProtocolBuilder;
     timezoneId(arg0: string): BrowserProtocolBuilder;
     toString(): string;
     userAgent(arg0: string): BrowserProtocolBuilder;
     v8OptimizeForSize(arg0: boolean): BrowserProtocolBuilder;
     viewportSize(arg0: int, arg1: int): BrowserProtocolBuilder;
-    webVitals(arg0: boolean): BrowserProtocolBuilder;
-    webkit(): BrowserProtocolBuilder;
   } // end BrowserProtocolBuilder
 } // end namespace io.gatling.javaapi.browser
 declare namespace io.gatling.javaapi.browser {
@@ -389,6 +372,7 @@ declare namespace io.gatling.javaapi.browser {
   class FrameLocator /* extends java.lang.Object*/ {
     asScala(): any; /*io.gatling.browser.locator.FrameLocator*/
     equals(arg0: any /*java.lang.Object*/): boolean;
+    first(): FrameLocator;
     getByAltText(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
     getByAltText(
       arg0: Func<io.gatling.javaapi.core.Session, string>,
@@ -460,9 +444,17 @@ declare namespace io.gatling.javaapi.browser {
     ): Locator;
     getByTitle(arg0: string): Locator;
     getByTitle(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$GetByTitleOptions*/): Locator;
+    last(): FrameLocator;
     locator(arg0: Func<io.gatling.javaapi.core.Session, string>): Locator;
+    locator(
+      arg0: Func<io.gatling.javaapi.core.Session, string>,
+      arg1: any /*io.gatling.javaapi.browser.FrameLocator$LocatorOptions*/
+    ): Locator;
     locator(arg0: Locator): Locator;
+    locator(arg0: Locator, arg1: any /*io.gatling.javaapi.browser.FrameLocator$LocatorOptions*/): Locator;
     locator(arg0: string): Locator;
+    locator(arg0: string, arg1: any /*io.gatling.javaapi.browser.FrameLocator$LocatorOptions*/): Locator;
+    nth(arg0: int): FrameLocator;
     owner(): Locator;
     toString(): string;
   } // end FrameLocator
@@ -502,6 +494,8 @@ declare namespace io.gatling.javaapi.browser {
     first(): Locator;
     focus(): BrowserAction;
     focus(arg0: any /*io.gatling.javaapi.browser.Locator$FocusOptions*/): BrowserAction;
+    frameLocator(arg0: Func<io.gatling.javaapi.core.Session, string>): FrameLocator;
+    frameLocator(arg0: string): FrameLocator;
     getAttribute(arg0: Func<io.gatling.javaapi.core.Session, string>): ExtractStep;
     getAttribute(
       arg0: Func<io.gatling.javaapi.core.Session, string>,
