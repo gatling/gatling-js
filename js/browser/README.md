@@ -43,6 +43,10 @@ replays the steps headless once to validate them. The generated code is yours: r
 you edited. Give the recorder's other options after `--`, for example `-- --list-steps` and `-- --from 3` to re-record
 an existing recording from a step, or `-- --repair` to repair its broken locators.
 
+Playwright downloads its Chromium on first use. When your network blocks its download servers, use the Chrome or Edge of
+your computer: `-- --channel chrome` (or `msedge`) for the recorder, and `browser.channel("chrome")` on the protocol to
+run the simulation locally. Gatling Enterprise ignores `channel`.
+
 ## Coming from Playwright
 
 Locators, actions, option objects and assertions have Playwright for JavaScript's names and shapes, so Playwright code

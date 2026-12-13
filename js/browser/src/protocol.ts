@@ -22,6 +22,16 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
   headless(headless: boolean): BrowserProtocolBuilder;
 
   /**
+   * Launch a Chrome or Edge installed on this computer, in place of the Chromium that Playwright downloads on first
+   * use: for a network that blocks Playwright's download servers. Ignored on Gatling Enterprise, whose load generators
+   * only have Chrome Headless Shell.
+   *
+   * @param channel - chrome, msedge, or their -beta, -dev and -canary channels
+   * @returns a new BrowserProtocolBuilder instance
+   */
+  channel(channel: string): BrowserProtocolBuilder;
+
+  /**
    * Add browser command line switches, appended to the ones already set.
    *
    * @param args - the switches
@@ -90,14 +100,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
    * @returns a new BrowserProtocolBuilder instance
    */
   browserUsersPerCpu(users: number): BrowserProtocolBuilder;
-
-  /**
-   * Install the browsers if missing.
-   *
-   * @param install - true to install
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  installBrowsers(install: boolean): BrowserProtocolBuilder;
 
   /**
    * Define the viewport size.
@@ -185,22 +187,6 @@ export interface BrowserProtocolBuilder extends ProtocolBuilder {
    * @returns a new BrowserProtocolBuilder instance
    */
   extraHTTPHeaders(headers: Record<string, string>): BrowserProtocolBuilder;
-
-  /**
-   * Accept the JavaScript dialogs (alert, confirm, prompt) that steps don't answer with page.on("dialog") or
-   * page.once("dialog"): confirm returns true, prompt its default value. The default, unlike Playwright, which
-   * dismisses them. beforeunload dialogs are always accepted, so navigations go on.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  acceptDialogs(): BrowserProtocolBuilder;
-
-  /**
-   * Dismiss the JavaScript dialogs that steps don't answer: confirm returns false, prompt null, like Playwright.
-   *
-   * @returns a new BrowserProtocolBuilder instance
-   */
-  dismissDialogs(): BrowserProtocolBuilder;
 
   /**
    * Define the default timeout of every browser action, unless overridden with the action's timeout option. Default
@@ -293,6 +279,7 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
   return {
     _underlying,
     headless: (headless: boolean) => wrap(_underlying.headless(headless)),
+    channel: (channel: string) => wrap(_underlying.channel(channel)),
     args: (...args: string[]) => wrap(_underlying.args(...args)),
     v8OptimizeForSize: (enabled: boolean) => wrap(_underlying.v8OptimizeForSize(enabled)),
     blockHosts: (...hosts: string[]) => wrap(_underlying.blockHosts(...hosts)),
@@ -301,7 +288,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     maxBrowsers: (max: number) => wrap(_underlying.maxBrowsers(max)),
     autoCpuSplit: (enabled: boolean) => wrap(_underlying.autoCpuSplit(enabled)),
     browserUsersPerCpu: (users: number) => wrap(_underlying.browserUsersPerCpu(users)),
-    installBrowsers: (install: boolean) => wrap(_underlying.installBrowsers(install)),
     viewportSize: (width: number, height: number) => wrap(_underlying.viewportSize(width, height)),
     userAgent: (userAgent: string) => wrap(_underlying.userAgent(userAgent)),
     locale: (locale: string) => wrap(_underlying.locale(locale)),
@@ -318,8 +304,6 @@ export const wrapBrowserProtocolBuilder = (_underlying: JvmBrowserProtocolBuilde
     colorScheme: (colorScheme: ColorScheme) => wrap(_underlying.colorScheme(toJvmEnum("ColorScheme", colorScheme))),
     extraHTTPHeaders: (headers: Record<string, string>) =>
       wrap(_underlying.extraHTTPHeaders(asJava(headers) as java.util.Map<string, string>)),
-    acceptDialogs: () => wrap(_underlying.acceptDialogs()),
-    dismissDialogs: () => wrap(_underlying.dismissDialogs()),
     defaultTimeout: (timeout: Duration) => wrap(_underlying.defaultTimeout(toJvmDuration(timeout))),
     expectTimeout: (timeout: Duration) => wrap(_underlying.expectTimeout(toJvmDuration(timeout))),
     failOnApiCallErrors: (enabled: boolean) => wrap(_underlying.failOnApiCallErrors(enabled)),

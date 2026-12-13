@@ -15,6 +15,7 @@ const runSimulationMock = (_: Simulation): void => {};
 
 const browserProtocol = browser
   .headless(true)
+  .channel("chrome")
   .args("--disable-gpu", "--mute-audio")
   .v8OptimizeForSize(false)
   .blockHosts("*.google-analytics.com", "*.doubleclick.net")
@@ -23,7 +24,6 @@ const browserProtocol = browser
   .maxContextsPerBrowser(8)
   .autoCpuSplit(true)
   .browserUsersPerCpu(3)
-  .installBrowsers(true)
   .viewportSize(1280, 720)
   .userAgent("Gatling")
   .locale("fr-FR")
@@ -36,8 +36,6 @@ const browserProtocol = browser
   .colorScheme("dark")
   .colorScheme("no-preference")
   .extraHTTPHeaders({ "X-Test": "true" })
-  .acceptDialogs()
-  .dismissDialogs()
   .defaultTimeout(30)
   .expectTimeout({ amount: 5000, unit: "milliseconds" })
   .failOnApiCallErrors(true)
