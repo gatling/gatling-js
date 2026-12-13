@@ -44,8 +44,9 @@ you edited. Give the recorder's other options after `--`, for example `-- --list
 an existing recording from a step, or `-- --repair` to repair its broken locators.
 
 Playwright downloads its Chromium on first use. When your network blocks its download servers, use the Chrome or Edge of
-your computer: `-- --channel chrome` (or `msedge`) for the recorder, and `browser.channel("chrome")` on the protocol to
-run the simulation locally. Gatling Enterprise ignores `channel`.
+your computer: `-- --channel chrome` (or `msedge`) for the recorder. The generated simulation gets
+`browser.channel("chrome")` in its protocol, to run locally in the same browser; add it by hand to a simulation you
+wrote. Gatling Enterprise ignores `channel`.
 
 ## Coming from Playwright
 
