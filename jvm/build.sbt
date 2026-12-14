@@ -16,7 +16,7 @@ val gatlingGraphqlVersion = "3.17.0"
 val gatlingJdbcVersion = "3.17.0"
 val gatlingGrpcVersion = "3.17.0"
 val gatlingKafkaVersion = "3.17.0"
-val gatlingMqttVersion = "3.17.0-M4"
+val gatlingMqttVersion = "3.17.0"
 val protocVersion = "4.35.1"
 
 // bit weird cause this is not a dependency of this project
