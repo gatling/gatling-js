@@ -97,6 +97,65 @@ export interface Session extends Wrapper<JvmSession> {
   markAsFailed(): Session;
 
   /**
+   * Create a new instance with the status of the innermost group forced to "succeeded", leaving the
+   * virtual user's status and the enclosing groups untouched. A forced status is final: the last
+   * markGroupAs* call wins over failures that happen afterwards. Does nothing outside a group.
+   *
+   * @returns a new instance with the new group status
+   */
+  markGroupAsSucceeded(): Session;
+
+  /**
+   * Create a new instance with the status of the innermost group forced to "failed", leaving the
+   * virtual user's status and the enclosing groups untouched. A forced status is final: the last
+   * markGroupAs* call wins. Does nothing outside a group.
+   *
+   * @returns a new instance with the new group status
+   */
+  markGroupAsFailed(): Session;
+
+  /**
+   * Create a new instance with the status of the innermost open group with the given name forced to
+   * "succeeded". Same semantics as {@link Session.markGroupAsSucceeded}. Does nothing if no such
+   * group is open.
+   *
+   * @param groupName - the name of the group
+   * @returns a new instance with the new group status
+   */
+  markGroupAsSucceededByName(groupName: string): Session;
+
+  /**
+   * Create a new instance with the status of the innermost open group with the given name forced to
+   * "failed". Same semantics as {@link Session.markGroupAsFailed}. Does nothing if no such group is
+   * open.
+   *
+   * @param groupName - the name of the group
+   * @returns a new instance with the new group status
+   */
+  markGroupAsFailedByName(groupName: string): Session;
+
+  /**
+   * Create a new instance with the status of all the open groups forced to "succeeded". Same
+   * semantics as {@link Session.markGroupAsSucceeded}. Does nothing outside a group.
+   *
+   * @returns a new instance with the new group statuses
+   */
+  markAllGroupsAsSucceeded(): Session;
+
+  /**
+   * Create a new instance with the status of all the open groups forced to "failed". Same semantics
+   * as {@link Session.markGroupAsFailed}. Does nothing outside a group.
+   *
+   * @returns a new instance with the new group statuses
+   */
+  markAllGroupsAsFailed(): Session;
+
+  /**
+   * @returns if the innermost group's status is failed, false outside a group
+   */
+  isGroupFailed(): boolean;
+
+  /**
    * Provide the name of the scenario of the virtual user
    *
    * @returns the virtual user's scenario name
@@ -178,6 +237,34 @@ class SessionImpl implements Session {
 
   markAsFailed(): Session {
     return new SessionImpl(this._underlying.markAsFailed());
+  }
+
+  markGroupAsSucceeded(): Session {
+    return new SessionImpl(this._underlying.markGroupAsSucceeded());
+  }
+
+  markGroupAsFailed(): Session {
+    return new SessionImpl(this._underlying.markGroupAsFailed());
+  }
+
+  markGroupAsSucceededByName(groupName: string): Session {
+    return new SessionImpl(this._underlying.markGroupAsSucceededByName(groupName));
+  }
+
+  markGroupAsFailedByName(groupName: string): Session {
+    return new SessionImpl(this._underlying.markGroupAsFailedByName(groupName));
+  }
+
+  markAllGroupsAsSucceeded(): Session {
+    return new SessionImpl(this._underlying.markAllGroupsAsSucceeded());
+  }
+
+  markAllGroupsAsFailed(): Session {
+    return new SessionImpl(this._underlying.markAllGroupsAsFailed());
+  }
+
+  isGroupFailed(): boolean {
+    return this._underlying.isGroupFailed();
   }
 
   scenario(): string {
