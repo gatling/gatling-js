@@ -58,6 +58,17 @@ const loop1 = repeat(1).on(chain1);
 // groups
 const group1 = group("group").on(chain1);
 const group2 = group((session) => "group").on(chain1);
+const group3 = group("outer").on(
+  group("inner").on(
+    exec((session) => session.markGroupAsSucceeded()),
+    exec((session) => session.markGroupAsFailed()),
+    exec((session) => session.markGroupAsSucceededByName("outer")),
+    exec((session) => session.markGroupAsFailedByName("outer")),
+    exec((session) => session.markAllGroupsAsSucceeded()),
+    exec((session) => session.markAllGroupsAsFailed()),
+    exec((session) => (session.isGroupFailed() ? session.markAsFailed() : session))
+  )
+);
 
 // bodies
 const stringBody1 = StringBody("static #{dynamic} static");
