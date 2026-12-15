@@ -22,6 +22,18 @@ export interface RunRecorderOptions extends RunJavaProcessOptions {
   resourcesFolder: string;
 }
 
+export interface RunBrowserRecorderOptions extends RunJavaProcessOptions {
+  sourcesFolder: string;
+  resourcesFolder: string;
+  typescript: boolean;
+  url?: string;
+  name?: string;
+  /**
+   * The browser recorder's other options, passed as is after the ones above
+   */
+  recorderArgs: string[];
+}
+
 export const runSimulation = async (options: RunSimulationOptions): Promise<void> => {
   logger.info(`Running a Gatling simulation with options:
  - simulation: ${options.simulation}
@@ -76,4 +88,41 @@ export const runRecorder = async (options: RunRecorderOptions): Promise<void> =>
   ];
 
   return runJavaProcess(options, "io.gatling.recorder.GatlingRecorder", { beforeBundle: [] }, [], recorderArgs);
+};
+
+export const runBrowserRecorder = async (options: RunBrowserRecorderOptions): Promise<void> => {
+  logger.info(`Running the Gatling Browser Recorder with options:
+ - sourcesFolder: ${options.sourcesFolder}
+ - resourcesFolder: ${options.resourcesFolder}
+ - typescript: ${options.typescript}`);
+
+  const recorderArgs = [
+    "--project",
+    process.cwd(),
+    "--language",
+    options.typescript ? "typescript" : "javascript",
+    "--sources",
+    options.sourcesFolder,
+    "--resources",
+    options.resourcesFolder,
+    ...(options.url !== undefined ? ["--url", options.url] : []),
+    ...(options.name !== undefined ? ["--name", options.name] : []),
+    ...options.recorderArgs
+  ];
+
+  // Ctrl+C also reaches the recorder, which then stops the browser, saves the recording and generates the code: wait for it
+  const waitForRecorder = (): void => {};
+  process.on("SIGINT", waitForRecorder);
+  try {
+    // The resources folder first: the project's logback.xml applies
+    await runJavaProcess(
+      options,
+      "io.gatling.browser.recorder.BrowserRecorder",
+      { beforeBundle: [options.resourcesFolder] },
+      [],
+      recorderArgs
+    );
+  } finally {
+    process.off("SIGINT", waitForRecorder);
+  }
 };

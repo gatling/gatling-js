@@ -52,6 +52,11 @@ export const installBundleFile = async (options: BundleInstallOptions): Promise<
     for (const graalvmBinFile of graalvmBinFiles) {
       await fs.chmod(path.join(graalVmBinDir, graalvmBinFile), 0o744); // chmod +x
     }
+    // The JVM starts child processes (ProcessBuilder) through jspawnhelper, e.g. Gatling Browser's Playwright driver
+    const jspawnhelper = path.join(bundlePath, "graalvm", "lib", "jspawnhelper");
+    if (await canReadPath(jspawnhelper)) {
+      await fs.chmod(jspawnhelper, 0o744); // chmod +x
+    }
     const binDir = path.join(bundlePath, "bin");
     const binFiles = await fs.readdir(binDir);
     for (const binFile of binFiles) {
