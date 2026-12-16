@@ -300,7 +300,7 @@ pull_request_body() {
   if [[ -n "$updates" ]]; then
     echo "$updates"
   else
-    echo "No version changed: only the generated files were refreshed."
+    echo "No version changed."
   fi
 
   if [[ -s "$(notes_file)" ]]; then
@@ -666,6 +666,13 @@ replace_map_entries() {
   mv -- "$file.new" "$file"
 }
 
+# Print the entries a Map of GatlingVersionAxis.scala holds, as '<val name> <version>' lines
+# Usage: scala_map_entries <file> <map name>
+scala_map_entries() {
+  sed -n "/^  private val $2 = Map($/,/^  )$/p" "$1" \
+    | sed -n 's|^    \(gatling[0-9]*Version\) -> "\([^"]*\)".*|\1 \2|p'
+}
+
 # Pin in a Map of GatlingVersionAxis.scala the versions a project publishes, the entries being keyed
 # by the val of the matching Gatling minor
 # Usage: update_scala_map <file> <map name> <module>
@@ -677,8 +684,7 @@ update_scala_map() {
   local versions
   local count
 
-  pinned_entries="$(sed -n "/^  private val $map = Map($/,/^  )$/p" "$file" \
-    | sed -n 's|^    \(gatling[0-9]*Version\) -> "\([^"]*\)".*|\1 \2|p')"
+  pinned_entries="$(scala_map_entries "$file" "$map")"
   versions="$(pinned_versions "$module" <<< "$pinned_entries")"
 
   if [[ -z "$versions" ]]; then
@@ -705,12 +711,64 @@ update_scala_map() {
     replace_map_entries "$file" "$map"
 }
 
+# Add the row which builds the JavaScript probe of a Gatling minor, unless it is already there. The
+# gatling-js version pinned for a minor is only used by that row: without it, the cloud has no probe
+# to run the JavaScript simulations of that minor on.
+# Usage: add_probe_js_row <file> <versions file> <major.minor>
+add_probe_js_row() {
+  local file="$1"
+  local versions_file="$2"
+  local minor="$3"
+  local axis="Gatling${minor//./}"
+  local probe="probe-js-${minor//./}"
+  local pinned_entries
+  local last_row
+
+  if grep --quiet --extended-regexp "^ *\.gatlingJsRow\(${axis}[,)]" "$file"; then
+    return 0
+  fi
+
+  # A minor which is not pinned has no version to build a probe with: either it is not supported
+  # yet, which 'update_scala_map' already reported, or it is an old one which never was
+  pinned_entries="$(scala_map_entries "$versions_file" gatlingJsVersions)"
+  if ! grep --quiet "^$(gatling_version_val "$minor") " <<< "$pinned_entries"; then
+    return 0
+  fi
+
+  # The row names the axis of the minor, so the build would not compile without it
+  if ! grep --quiet --extended-regexp "^  val $axis: GatlingVersionAxis = " "$versions_file"; then
+    echo "Warning: $file cannot build $probe, $axis not being defined yet." >&2
+    record_note "${file##*/} could not get a $probe row, $axis not being defined yet."
+    return 0
+  fi
+
+  # A row missing is the one of a new minor, so it goes last
+  last_row="$(grep --line-number --extended-regexp '^ *\.gatlingJsRow\(Gatling[0-9]+, .*\)$' "$file" \
+    | tail -n 1 \
+    | cut -d ':' -f 1 || true)"
+
+  if [[ -z "$last_row" ]]; then
+    echo "Error: no 'gatlingJsRow' found in $file." >&2
+    return 1
+  fi
+
+  awk -v last_row="$last_row" \
+    -v row="    .gatlingJsRow($axis, name := \"$probe\", moduleName := \"$probe\")" \
+    '{ print } NR == last_row { print row }' "$file" > "$file.new"
+  mv -- "$file.new" "$file"
+
+  record_note "Added the missing $probe row to ${file##*/}."
+}
+
 # gatling/frontline-cloud pins every supported gatling-js version rather than only the latest one
 update_frontline_cloud() {
   local versions_file="back/project/src/main/scala/gatling/sbt/GatlingVersionAxis.scala"
 
   update_scala_map "$versions_file" gatlingJsVersions gatling-js
   update_scala_map "$versions_file" gatlingPostmanVersions gatling-postman-private
+
+  # A minor which just became supported also needs a probe to be built for it
+  add_probe_js_row "back/project/AppDefProbes.scala" "$versions_file" "$gatling_js_minor"
 
   # The simulations run on the GraalJS gatling-js is built against, which the cloud provides
   substitute_version_in_file "back/project/src/main/scala/gatling/sbt/Dependencies.scala" \
