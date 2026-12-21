@@ -13,7 +13,7 @@
   "devDependencies": {
     "@types/archiver": "8.0.0",
     "@types/decompress": "4.2.7",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "prettier": "3.10.2",
     "rimraf": "6.1.5",
     "@typescript/native": "npm:typescript@7.0.2",
