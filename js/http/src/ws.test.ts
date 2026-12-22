@@ -108,6 +108,7 @@ const chain = exec(
       // match first message
       ws
         .checkBinaryMessage("checkName")
+        .matching(bodyLength().gt(0))
         .check(
           bodyLength().lte(50),
           bodyBytes()
