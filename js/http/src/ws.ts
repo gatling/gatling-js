@@ -433,7 +433,7 @@ export interface WsFrameCheckBinary extends Wrapper<JvmWsFrameCheckBinary> {
 const wrapWsFrameCheckBinary = (_underlying: JvmWsFrameCheckBinary): WsFrameCheckBinary => ({
   _underlying,
   matching: (...newMatchConditions) =>
-    wrapWsFrameCheckBinary(_underlying.check(newMatchConditions.map((cb) => cb._underlying))),
+    wrapWsFrameCheckBinary(_underlying.matching(newMatchConditions.map((cb) => cb._underlying))),
   check: (...checks) => wrapWsFrameCheckBinary(_underlying.check(checks.map((cb) => cb._underlying))),
   checkIf: (condition) =>
     typeof condition === "function"
@@ -541,7 +541,7 @@ export interface WsFrameCheckText extends Wrapper<JvmWsFrameCheckText> {
 const wrapWsFrameCheckText = (_underlying: JvmWsFrameCheckText): WsFrameCheckText => ({
   _underlying,
   matching: (...newMatchConditions) =>
-    wrapWsFrameCheckText(_underlying.check(newMatchConditions.map((cb) => cb._underlying))),
+    wrapWsFrameCheckText(_underlying.matching(newMatchConditions.map((cb) => cb._underlying))),
   check: (...checks) => wrapWsFrameCheckText(_underlying.check(checks.map((cb) => cb._underlying))),
   checkIf: (condition) =>
     typeof condition === "function"
@@ -623,7 +623,10 @@ const wrapWs = (jvmWs: JvmWs): Ws => ({
           : jvmWs.sendBytes(bytes)
     ),
   setCheck: () => wrapWsSetCheckActionBuilder(jvmWs.setCheck()),
-  close: () => wrapActionBuilder(jvmWs.close())
+  close: (statusCode?: number, reason?: string) =>
+    wrapActionBuilder(
+      statusCode !== undefined && reason !== undefined ? jvmWs.close(statusCode, reason) : jvmWs.close()
+    )
 });
 
 export interface WsApply {
