@@ -38,7 +38,7 @@
     "@types/node": "26.6.12",
     "@types/readline-sync": "1.4.8",
     "prettier": "3.10.3",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "@typescript/native": "npm:typescript@7.0.2",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
